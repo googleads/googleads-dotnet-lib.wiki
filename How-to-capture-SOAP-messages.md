@@ -1,18 +1,55 @@
 #Introduction
-When debugging AdWords API calls, one important resource is the SOAP messages you send to the server. The following wiki shows how to obtain SOAP logs.
+When debugging Ads API calls, one important resource is the SOAP messages you send to the server. The following wiki shows how to obtain SOAP logs.
 
 #Option 1: Use SOAP logs
-The AdWords API client library logs SOAP requests. You can control the settings through your `App.config / Web.config` using the following keys:
 
+The AdWords API client library logs SOAP requests through System.Trace. You can control the settings through your `App.config / Web.config` using the following keys:
+
+``` XML
+<system.diagnostics>
+  <sources>
+    <source name="AdsClientLibs.SoapXmlLogs"
+      switchName="AdsClientLibs.SoapXmlLogs"
+      switchType="System.Diagnostics.SourceSwitch">
+      <listeners>
+        <!-- Modify the initializeData attribute below to control the
+              path to the SOAP XML log file. -->
+        <add name="soapXmlLogListener"
+          type="System.Diagnostics.TextWriterTraceListener"
+          initializeData="C:\Logs\soap_xml.log" />
+        <remove name="Default" />
+      </listeners>
+    </source>
+    <source name="AdsClientLibs.RequestInfoLogs"
+      switchName="AdsClientLibs.RequestInfoLogs"
+      switchType="System.Diagnostics.SourceSwitch">
+      <listeners>
+        <!-- Modify the initializeData attribute below to control the
+              path to the request info log file. -->
+        <add name="requestInfoLogListener"
+          type="System.Diagnostics.TextWriterTraceListener"
+          initializeData="C:\Logs\request_info.log" />
+        <remove name="Default" />
+      </listeners>
+    </source>
+  </sources>
+  <switches>
+    <!-- Use this trace switch to control the SOAP XML logs written by Ads*
+        .NET libraries. The default level is set to Off. Logs are generated at
+        both the Error and Information levels. -->
+    <add name="AdsClientLibs.SoapXmlLogs" value="Off"/>
+    <!-- Use this trace switch to control the Request Info logs written by
+        Ads* .NET libraries. The default level is set to Off. Logs are
+        generated at both the Error and Information levels. -->
+    <add name="AdsClientLibs.RequestInfoLogs" value="Off"/>
+  </switches>
+</system.diagnostics>
 ```
-  <add key="LogPath" value="C:\Logs\"/>
-  <add key="LogToConsole" value="false"/>
-  <add key="LogToFile" value="true"/>
-  <add key="MaskCredentials" value="false"/>
-  <add key="LogErrorsOnly" value="false"/>
-```
+
+See [this wiki article](Understanding-App.config) for more details.
+
 #Option 2: Use Fiddler
-You can use Fiddler, an HTTP(S) proxy to capture traffic from the AdWords API client library. Fiddler is available for download from http://www.fiddler2.com/fiddler2/.
+You can use Fiddler, an HTTP(S) proxy to capture traffic from the Ads API .NET client library. Fiddler is available for download from http://www.fiddler2.com/fiddler2/.
 
 Once you download and start Fiddler, set your client library's proxy url using the following keys in `App.config / Web.config`.
 

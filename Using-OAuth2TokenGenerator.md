@@ -6,7 +6,7 @@ To get this application, download the [latest](/googleads/googleads-dotnet-lib/r
 
 #Create an OAuth2 client ID
 
-Follow the instructions in this wiki article to create a project on the Google Developers Console, and create an OAuth2 client ID for a native application.
+Follow the instructions in this [wiki article](How-to-create-OAuth2-client-id-and-secret) to create a project on the Google Developers Console, and create an OAuth2 client ID for a native application.
 
 #Generate a refresh token
 
@@ -22,7 +22,7 @@ Once you sign in, you will be presented with a Consent screen:
 
 ![Consent screen](images/oauth2tokengenerator/image00.png)
 
-Click the Accept button to accept the request. `OAuth2TokenGenerator` will complete the flow and present another screen with the necessary configuration.
+Click the *Accept* button to accept the request. `OAuth2TokenGenerator` will complete the flow and present another screen with the necessary configuration.
 
 ![Final configuration](images/oauth2tokengenerator/image02.png)
 

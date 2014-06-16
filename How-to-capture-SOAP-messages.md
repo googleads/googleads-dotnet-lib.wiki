@@ -1,9 +1,10 @@
-#Introduction
-When debugging Ads API calls, one important resource is the SOAP messages you send to the server. The following wiki shows how to obtain SOAP logs.
+# Introduction
 
-#Option 1: Use SOAP logs
+When debugging Ads API calls, one important resource is the SOAP messages you send to the server. Here are some ways to capture the SOAP logs.
 
-The AdWords API client library logs SOAP requests through System.Trace. You can control the settings through your `App.config / Web.config` using the following keys:
+Option 1: Use SOAP logs
+
+The Ads API .NET client library logs SOAP requests through `System.Trace`. You can control the settings through your application’s `App.config / Web.config` files, as shown below:
 
 ``` XML
 <system.diagnostics>
@@ -46,26 +47,18 @@ The AdWords API client library logs SOAP requests through System.Trace. You can 
 </system.diagnostics>
 ```
 
-See [this wiki article](Understanding-App.config) for more details.
+See [this wiki article](understanding-app.config) for more details.
 
-#Option 2: Use Fiddler
-You can use Fiddler, an HTTP(S) proxy to capture traffic from the Ads API .NET client library. Fiddler is available for download from http://www.fiddler2.com/fiddler2/.
+# Option 2: Use Fiddler
 
-Once you download and start Fiddler, set your client library's proxy url using the following keys in `App.config / Web.config`.
+You can use [Fiddler](http://www.fiddler2.com/fiddler2/), an HTTP(s) proxy to capture traffic from the Ads API .NET client library. Once you launch Fiddler, it will start acting as an HTTP(s) proxy server, running on localhost:8888. To capture HTTPS traffic, you need to turn on HTTPS decryption. This can be done by following the instructions on http://www.fiddler2.com/Fiddler/help/OptionsUI.asp.
 
-```
-  <add key="ProxyServer" value=""/>
-  <add key="ProxyUser" value=""/>
-  <add key="ProxyPassword" value=""/>
-  <add key="ProxyDomain" value=""/>
-```
+Now, set the `ProxyServer` configuration setting in your application’s `App.config / Web.config` to http://localhost:8888 and run your application.
 
-By default, Fiddler acts as a proxy on localhost:8888, so you can set your `ProxyServer` key to http://localhost:8888. You also need to turn on HTTPS decryption. Various fiddler options are explained on http://www.fiddler2.com/Fiddler/help/OptionsUI.asp.
+# Option 3: Use System.Net tracing
+Options 1 and 2 are good for most situations, but if you absolutely need the raw logs for the HTTP(S) calls you make, then you can use `System.Net` tracing options. You need to add the following lines to your `App.config` to achieve this:
 
-#Option 3: Use System.Net tracing
-Options 1 and 2 are good for most situations, but if you absolutely need the raw logs for the HTTP(S) calls you make, then you can use System.Net tracing options. You need to add the following lines to your `App.config` to achieve this:
-
-```
+``` XML
 <system.diagnostics>
   <trace autoflush="true" />
   <sources>
@@ -98,4 +91,5 @@ Options 1 and 2 are good for most situations, but if you absolutely need the raw
   </switches>
 </system.diagnostics>
 ```
+
 When you run your application, the detailed trace will be written to `System.Net.trace.log`.

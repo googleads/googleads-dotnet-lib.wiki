@@ -23,6 +23,8 @@ The node name depends on the API for which you are specifying `configSource`.
 - For DFP API, the node name is `DfpApi`
 - For DFA API, the node name is `DfaApi`
 
+# Step 2: Specify the contents of your config file
+
 Now create another file named `AdWordsApi.config` and move the configuration node from your `App.config` into this file, as follows:
 
 ```XML
@@ -33,6 +35,8 @@ Now create another file named `AdWordsApi.config` and move the configuration nod
 ```
 
 As mentioned earlier, the node you move depends on the API for which you are specifying `configSource`.
+
+# Step 3: Fix the build rules in your csproj
 
 Finally, include new configuration file in your project. Change the properties of this file to **Always copy to output folder**.
 

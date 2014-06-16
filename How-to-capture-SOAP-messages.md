@@ -2,7 +2,7 @@
 
 When debugging Ads API calls, one important resource is the SOAP messages you send to the server. Here are some ways to capture the SOAP logs.
 
-Option 1: Use SOAP logs
+# Option 1: Use SOAP logs
 
 The Ads API .NET client library logs SOAP requests through `System.Trace`. You can control the settings through your application’s `App.config / Web.config` files, as shown below:
 

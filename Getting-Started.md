@@ -13,7 +13,7 @@ The most important classes in the Ads API .NET library are the `AdsUser` classes
 
 # Creating an Ads user instance
 
-All the `AdsUser` classes provide a default constructor that creates a user object using the settings specified in your application’s `App.config / Web.config`. Refer to this wiki article for details on various settings supported in the client library.
+All the `AdsUser` classes provide a default constructor that creates a user object using the settings specified in your application’s `App.config / Web.config`. Refer to [this wiki article](/googleads/googleads-dotnet-lib/wiki/Understanding-App.config) for details on various settings supported in the client library.
 
 ```C#
 // Create a new AdWordsUser with the App.config settings.

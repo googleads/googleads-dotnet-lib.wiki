@@ -10,7 +10,7 @@ Modify your `App.config` to look like this:
 &lt;?xml version="1.0" encoding="utf-8" ?&gt;
 &lt;configuration&gt;
   &lt;configSections&gt;
-    &lt;section name=<b>"DfpApi"</b> 
+    &lt;section name=<b>"AdWordsApi"</b> 
          type="System.Configuration.DictionarySectionHandler"/&gt;
   &lt;/configSections&gt;
   <b>&lt;AdWordsApi configSource="AdWordsApi.config"/&gt;</b>

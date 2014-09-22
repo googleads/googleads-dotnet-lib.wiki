@@ -34,7 +34,7 @@ Now create another config file with the name you specified on `configSource`, an
 </AdWordsApi>
 ```
 
-As mentioned earlier, the configuration node you move depends on the API for which you are specifying `configSource`.
+The configuration node you move depends on the API for which you are specifying `configSource`.
 
 - For AdWords and AdxBuyer APIs, the node to move is `AdWordsApi`.
 - For DFP API, the node to move is `DfpApi`.

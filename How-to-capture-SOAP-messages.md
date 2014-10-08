@@ -4,7 +4,7 @@ When debugging Ads API calls, one important resource is the SOAP messages you se
 
 # Option 1: Use SOAP logs
 
-The Ads API .NET client library logs SOAP requests through `System.Trace`. You can control the settings through your application’s `App.config / Web.config` files, as shown below:
+The Ads API .NET client library logs SOAP requests through `System.Trace`. You can control the settings through your application’s `App.config / Web.config` files. An example default config file is shown below:
 
 ``` XML
 <system.diagnostics>
@@ -46,8 +46,22 @@ The Ads API .NET client library logs SOAP requests through `System.Trace`. You c
   </switches>
 </system.diagnostics>
 ```
+Logging can be enabled or disabled by editing the value attribute of the `AdsClientLibs.SoapXmlLogs` and `AdsClientLibs.RequestInfoLogs` trace switches. See [this MSDN article](http://msdn.microsoft.com/en-us/library/system.diagnostics.sourcelevels.aspx) for a list of all possible switch values, but note that only a subset of these values are used by this library:
 
-See [this wiki article](understanding-app.config) for more details.
+Value | Impact on logging
+------|------------
+`Off` | Nothing will be logged.
+`Error` | Errors will be logged.
+`Information` | Errors and debugging information will be logged.
+
+To enable the most verbose logging (`Information`), you would make the following changes:
+
+``` XML
+<add name="AdsClientLibs.SoapXmlLogs" value="Information"/>
+<add name="AdsClientLibs.RequestInfoLogs" value="Information"/>
+```
+
+See [this wiki article](understanding-app.config) for more details on `App.config`.
 
 # Option 2: Use Fiddler
 

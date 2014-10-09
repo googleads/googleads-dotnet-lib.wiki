@@ -1,45 +1,50 @@
-# AdWords API : Migrating from the legacy ReportUtilities
+# AdWords API: Downloading reports
 
-We have rewritten the [ReportUtilities](googleads/googleads-dotnet-lib/blob/master/src/AdWords/Util/Reports/ReportUtilities.cs) class in v18.4.0 of the client library. The existing `ReportUtilities` class is still available under `Google.Api.Ads.AdWords.Util.Reports.Legacy` namespace. To migrate to the new `ReportUtilities` class, you need to make the following changes:
+> **Note**: If you were using an earlier version of ReportUtilities, see [this guide](/googleads/googleads-dotnet-lib/wiki/Migrating-to-the-new-version-of-ReportUtilities) for migration details.
+
+You can download AdWords API report using the [ReportUtilities](googleads/googleads-dotnet-lib/blob/master/src/AdWords/Util/Reports/ReportUtilities.cs) class. The typical usage is shown below:
 
 ## Downloading report to memory
 
-### Old code
-
-    ReportUtilities utilities = new ReportUtilities(user);
-    utilities.ReportVersion = "v201406";
-    ClientReport report = utilities.GetClientReport(definition);
-    string reportText = report.Text;
-
-If you were downloading in gzip format, this would look like:
-
-    byte[] reportBytes = report.Contents;
-    string deflatedReportText = Encoding.UTF8.GetString(
-        MediaUtilities.DeflateGZipData(report.Contents));
-
-### New code
-
-    ReportUtilities utilities = new ReportUtilities(user, "v201409", definition);
-    ReportResponse reportResponse = utilities.GetResponse();
-    reportResponse.Download();
-    string reportText = reportResponse.Text;
+```C#
+ReportUtilities utilities = new ReportUtilities(user, "v201409", definition);
+ReportResponse reportResponse = utilities.GetResponse();
+reportResponse.Download();
+string reportText = reportResponse.Text;
+```
 
 If you were downloading in gzip format, this would look like:
 
-    byte[] reportBytes = reportResponse.Contents;
-    string deflatedReportText = Encoding.UTF8.GetString(
-        MediaUtilities.DeflateGZipData(reportResponse.Contents));
-
+```C#
+byte[] reportBytes = reportResponse.Contents;
+string deflatedReportText = Encoding.UTF8.GetString(
+    MediaUtilities.DeflateGZipData(reportResponse.Contents));
+```
 ## Downloading report to disk
 
-### Old code
+```C#
+ReportUtilities utilities = new ReportUtilities(user, "v201409", definition);
+ReportResponse reportResponse = utilities.GetResponse();
+reportResponse.Save(filePath);
+```
 
-    ReportUtilities utilities = new ReportUtilities(user);
-    utilities.ReportVersion = "v201406";
-    utilities.DownloadClientReport(definition, filePath);
+## Streaming a report
 
-### New code
+```C#
+ReportUtilities utilities = new ReportUtilities(user, "v201409", definition);
+using (ReportResponse response = utilities.GetResponse()) {
+  using (StreamReader reader = new StreamReader(response.Stream)) {
+    // Process your report here.
+  }
+}
+```
 
-    ReportUtilities utilities = new ReportUtilities(user, "v201409", definition);
-    ReportResponse reportResponse = utilities.GetResponse();
-    reportResponse.Save(filePath);
+## Downloading report aynchronously
+```C#
+ReportUtilities utilities = new ReportUtilities(user, "v201409", definition);
+ReportResponse reportResponse = utilities.GetResponse();
+reportResponse.OnSuccess += delegate() {
+  // Process the file.
+};
+reportResponse.SaveAsync(filePath);
+```

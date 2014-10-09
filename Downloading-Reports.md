@@ -7,7 +7,8 @@ You can download AdWords API report using the [ReportUtilities](googleads/google
 ## Downloading report to memory
 
 ```C#
-ReportUtilities utilities = new ReportUtilities(user, "v201409", definition);
+ReportUtilities utilities = new ReportUtilities(user,
+    "v201409", definition);
 ReportResponse reportResponse = utilities.GetResponse();
 reportResponse.Download();
 string reportText = reportResponse.Text;
@@ -23,7 +24,8 @@ string deflatedReportText = Encoding.UTF8.GetString(
 ## Downloading report to disk
 
 ```C#
-ReportUtilities utilities = new ReportUtilities(user, "v201409", definition);
+ReportUtilities utilities = new ReportUtilities(user,
+    "v201409", definition);
 ReportResponse reportResponse = utilities.GetResponse();
 reportResponse.Save(filePath);
 ```
@@ -31,7 +33,8 @@ reportResponse.Save(filePath);
 ## Streaming a report
 
 ```C#
-ReportUtilities utilities = new ReportUtilities(user, "v201409", definition);
+ReportUtilities utilities = new ReportUtilities(user,
+    "v201409", definition);
 using (ReportResponse response = utilities.GetResponse()) {
   using (StreamReader reader = new StreamReader(response.Stream)) {
     // Process your report here.
@@ -41,7 +44,8 @@ using (ReportResponse response = utilities.GetResponse()) {
 
 ## Downloading report aynchronously
 ```C#
-ReportUtilities utilities = new ReportUtilities(user, "v201409", definition);
+ReportUtilities utilities = new ReportUtilities(user,
+    "v201409", definition);
 ReportResponse reportResponse = utilities.GetResponse();
 reportResponse.OnSuccess += delegate() {
   // Process the file.

@@ -22,7 +22,8 @@ MediaUtilities.DeflateGZipData(report.Contents));
 ### New code
 
 ```C#
-ReportUtilities utilities = new ReportUtilities(user, "v201409", definition);
+ReportUtilities utilities = new ReportUtilities(user,
+    "v201409", definition);
 ReportResponse reportResponse = utilities.GetResponse();
 reportResponse.Download();
 string reportText = reportResponse.Text;
@@ -48,7 +49,8 @@ utilities.DownloadClientReport(definition, filePath);
 
 ### New code
 ```C#
-ReportUtilities utilities = new ReportUtilities(user, "v201409", definition);
+ReportUtilities utilities = new ReportUtilities(user,
+    "v201409", definition);
 ReportResponse reportResponse = utilities.GetResponse();
 reportResponse.Save(filePath);
 ```

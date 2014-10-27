@@ -54,3 +54,27 @@ ReportUtilities utilities = new ReportUtilities(user,
 ReportResponse reportResponse = utilities.GetResponse();
 reportResponse.Save(filePath);
 ```
+
+## Handling exceptions
+
+### Old code
+
+```C#
+try {
+  // Download the report.
+} catch(Exception e) {
+  var adWordsException = e as ReportsException;
+  // Handle errors here.
+}
+```
+
+### New code
+
+```C#
+try {
+  // Download the report.
+} catch(Exception e) {
+  var adWordsException = e as AdWordsReportsException;
+  // Handle errors here.
+}
+```

@@ -22,7 +22,8 @@ string deflatedReportText = Encoding.UTF8.GetString(
 ### New code
 
 ```C#
-ReportUtilities utilities = new ReportUtilities(user, "v201409", definition);
+ReportUtilities utilities = new ReportUtilities(user,
+  "v201409", definition);
 byte[] reportBytes = utilities.GetResponse().Download();
 string reportText = Encoding.UTF8.GetString(reportBytes);
 ```
@@ -47,7 +48,8 @@ utilities.DownloadClientReport(definition, filePath);
 
 ### New code
 ```C#
-ReportUtilities utilities = new ReportUtilities(user, "v201409", definition);
+ReportUtilities utilities = new ReportUtilities(user,
+  "v201409", definition);
 utilities.GetResponse().Save(filePath);
 ```
 

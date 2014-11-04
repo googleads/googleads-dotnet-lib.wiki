@@ -16,25 +16,23 @@ If you were downloading in gzip format, this would look like:
 ```C#
 byte[] reportBytes = report.Contents;
 string deflatedReportText = Encoding.UTF8.GetString(
-MediaUtilities.DeflateGZipData(report.Contents));
+    MediaUtilities.DeflateGZipData(report.Contents));
 ```
 
 ### New code
 
 ```C#
-ReportUtilities utilities = new ReportUtilities(user,
-    "v201409", definition);
-ReportResponse reportResponse = utilities.GetResponse();
-reportResponse.Download();
-string reportText = reportResponse.Text;
+ReportUtilities utilities = new ReportUtilities(user, "v201409", definition);
+byte[] reportBytes = utilities.GetResponse().Download();
+string reportText = Encoding.UTF8.GetString(reportBytes);
 ```
 
 If you were downloading in gzip format, this would look like:
 
 ```C#
-byte[] reportBytes = reportResponse.Contents;
+byte[] reportBytes = utilities.GetResponse().Download();
 string deflatedReportText = Encoding.UTF8.GetString(
-    MediaUtilities.DeflateGZipData(reportResponse.Contents));
+    MediaUtilities.DeflateGZipData(reportBytes));
 ```
 
 ## Downloading report to disk
@@ -49,10 +47,8 @@ utilities.DownloadClientReport(definition, filePath);
 
 ### New code
 ```C#
-ReportUtilities utilities = new ReportUtilities(user,
-    "v201409", definition);
-ReportResponse reportResponse = utilities.GetResponse();
-reportResponse.Save(filePath);
+ReportUtilities utilities = new ReportUtilities(user, "v201409", definition);
+utilities.GetResponse().Save(filePath);
 ```
 
 ## Handling exceptions

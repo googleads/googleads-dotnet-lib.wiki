@@ -24,16 +24,20 @@ string deflatedReportText = Encoding.UTF8.GetString(
 ```C#
 ReportUtilities utilities = new ReportUtilities(user,
   "v201409", definition);
-byte[] reportBytes = utilities.GetResponse().Download();
-string reportText = Encoding.UTF8.GetString(reportBytes);
+using (ReportResponse reportResponse = utilities.GetResponse()) {
+  byte[] reportBytes = reportResponse.Download();
+  string reportText = Encoding.UTF8.GetString(reportBytes);
+}
 ```
 
 If you were downloading in gzip format, this would look like:
 
 ```C#
-byte[] reportBytes = utilities.GetResponse().Download();
-string deflatedReportText = Encoding.UTF8.GetString(
-    MediaUtilities.DeflateGZipData(reportBytes));
+using (ReportResponse reportResponse = utilities.GetResponse()) {
+  byte[] reportBytes = reportResponse.Download();
+  string deflatedReportText = Encoding.UTF8.GetString(
+      MediaUtilities.DeflateGZipData(reportBytes));
+}
 ```
 
 ## Downloading report to disk
@@ -50,7 +54,9 @@ utilities.DownloadClientReport(definition, filePath);
 ```C#
 ReportUtilities utilities = new ReportUtilities(user,
   "v201409", definition);
-utilities.GetResponse().Save(filePath);
+using (ReportResponse reportResponse = utilities.GetResponse()) {
+  reportResponse.Save(filePath);
+}
 ```
 
 ## Handling exceptions
@@ -76,3 +82,7 @@ try {
   // Handle errors here.
 }
 ```
+
+## Disposing ReportResponse properly
+
+ReportResponse is a disposable class, so make sure you dispose the response properly by either calling its `Dispose()` method, or wrapping the code in a `using` statement.

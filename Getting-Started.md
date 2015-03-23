@@ -111,7 +111,7 @@ Not all API calls will succeed, the server can throw errors if your API calls wi
 
 AdWords, AdxBuyer and DFP APIs provide detailed error objects to help you figure out what went wrong, whereas DFA API only gives you an error code. Here are some examples of error handling code:
 
-## AdWords, AdxBuyer, DFP APIs
+## AdWords, AdxBuyer APIs
 
 ```C#
 try {
@@ -137,6 +137,28 @@ try {
         PolicyViolationError policyError = (PolicyViolationError) apiError;
         // handle policy error.
       }
+    }
+  }
+}
+```
+
+## DFP API
+
+```C#
+try {
+  Network network = networkService.getCurrentNetwork();
+} catch (DfpApiException e) {
+  ApiException innerException = e.ApiException as ApiException;
+  if (innerException == null) {
+    // Failed to get ApiError. Refer to innerException properties for
+    // more details.      
+  }
+  // Examine each ApiError received from the server.
+  foreach (ApiError apiError in innerException.errors) {
+    if (apiError is QuotaError) {
+      // Handle QuotaError
+    } else if (apiError is FeatureError) {
+      // Handle FeatureError
     }
   }
 }

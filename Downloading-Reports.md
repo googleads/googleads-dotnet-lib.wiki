@@ -9,9 +9,10 @@ You can download AdWords API report using the [ReportUtilities](googleads/google
 ```C#
 ReportUtilities utilities = new ReportUtilities(user,
     "v201502", definition);
-ReportResponse reportResponse = utilities.GetResponse();
-reportResponse.Download();
-string reportText = reportResponse.Text;
+using (ReportResponse reportResponse = utilities.GetResponse()) {
+  reportResponse.Download();
+  string reportText = reportResponse.Text;
+}
 ```
 
 If you were downloading in gzip format, this would look like:
@@ -26,8 +27,9 @@ string deflatedReportText = Encoding.UTF8.GetString(
 ```C#
 ReportUtilities utilities = new ReportUtilities(user,
     "v201502", definition);
-ReportResponse reportResponse = utilities.GetResponse();
-reportResponse.Save(filePath);
+using (ReportResponse reportResponse = utilities.GetResponse()) {
+  reportResponse.Save(filePath);
+}
 ```
 
 ## Streaming a report
@@ -42,7 +44,7 @@ using (ReportResponse response = utilities.GetResponse()) {
 }
 ```
 
-## Downloading report aynchronously
+## Downloading report asynchronously
 ```C#
 ReportUtilities utilities = new ReportUtilities(user,
     "v201502", definition);

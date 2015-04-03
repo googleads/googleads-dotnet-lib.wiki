@@ -181,4 +181,4 @@ try {
 
 # Capturing Logs
 
-SOAP logs are very useful when debugging API code since they show the exact data being sent to and received from the Ads servers. Refer to this wiki guide for details on how to capture SOAP logs.
+SOAP logs are very useful when debugging API code since they show the exact data being sent to and received from the Ads servers. Refer to [this wiki guide](/googleads/googleads-dotnet-lib/wiki/How-to-capture-SOAP-messages) for details on how to capture SOAP logs.

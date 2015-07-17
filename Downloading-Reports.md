@@ -1,7 +1,5 @@
 # AdWords API: Downloading reports
 
-> **Note**: If you were using an earlier version of ReportUtilities, see [this guide](/googleads/googleads-dotnet-lib/wiki/Migrating-to-the-new-version-of-ReportUtilities) for migration details.
-
 You can download AdWords API report using the [ReportUtilities](googleads/googleads-dotnet-lib/blob/master/src/AdWords/Util/Reports/ReportUtilities.cs) class. The typical usage is shown below:
 
 ## Downloading report to memory

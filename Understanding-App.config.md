@@ -165,6 +165,13 @@ The following settings are specific to AdWords API.
 - **DeveloperToken**: Set this to your developer token.
 - **ClientCustomerId**: Set this to the customer id of your client account.
 
+The following settings are specific to [ReportUtilities](/googleads/googleads-dotnet-lib/wiki/Downloading-Reports) class in AdWords API client library.
+
+ - **SkipReportHeader**: Set this flag to skip the report header (report name, generated on, etc.) in CSV, TSV or their gzipped formats.
+ - **SkipReportSummary**: Set this flag to skip the report summary footer in CSV, TSV or their gzipped formats.
+ - **SkipColumnHeader**: Set this flag to skip the report column headers in CSV, TSV or their gzipped formats.
+ - **IncludeZeroImpressions**: Set this flag to include zero impression rows when downloading a report. If this setting is commented out, then the server behaves as explained in         https://developers.google.com/adwords/api/docs/guides/zero-impression-reports#default_behavior.
+
 # DFP API configuration
 
 The following settings are specific to DFP API.

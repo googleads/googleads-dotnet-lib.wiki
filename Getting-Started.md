@@ -26,17 +26,17 @@ All the `AdsUser` classes provide a `GetService` method that can be used to crea
 
 ```C#
 CampaignService campaignService = (CampaignService) user.GetService(
-    AdWordsService.v201402.CampaignService);
+    AdWordsService.v201506.CampaignService);
 // Now make calls to CampaignService.
 ```
 
 We provide one `AdsService` class per supported API, that enumerates all the supported API versions and services. The `GetService` method accepts these enumeration objects as argument when creating the service.
 
-For example, `AdWordsService` enumerates all the supported versions and services for the AdWords API. To create an instance of `CampaignService` for version `v201406` of AdWords API, you need to call `AdWordsUser.GetService` method with `AdWordsService.v201406.CampaignService` as the argument, as shown earlier.
+For example, `AdWordsService` enumerates all the supported versions and services for the AdWords API. To create an instance of `CampaignService` for version `v201506` of AdWords API, you need to call `AdWordsUser.GetService` method with `AdWordsService.v201506.CampaignService` as the argument, as shown earlier.
 
 # Authenticating your API calls
 
-All the Ads APIs use OAuth2 as authentication mechanism. Refer to this wiki article for details on how to use OAuth2.
+All the Ads APIs use OAuth2 as authentication mechanism. Refer to [this wiki article](//github.com/googleads/googleads-dotnet-lib/wiki/Using-OAuth2) for details on how to use OAuth2.
 
 # Configuring the Ads user instance at runtime.
 
@@ -63,7 +63,7 @@ Note that any configuration change you make to an `AdsUser` object doesn’t aff
 ```C#
 AdWordsUser user = new AdWordsUser();
 CampaignService campaignService = (CampaignService) user.GetService(
-    AdWordsService.v201402.CampaignService);
+    AdWordsService.v201506.CampaignService);
 
 // Override a specific setting at runtime. This will not affect the campaignService
 // instance that was created earlier.
@@ -72,7 +72,7 @@ user.Config.clientCustomerId = "123-456-7890";
 
 // Create an AdGroupService instance with the updated configuration
 AdGroupService adGroupService = (AdGroupService) user.GetService(
-    AdWordsService.v201402.AdGroupService);
+    AdWordsService.v201506.AdGroupService);
 ```
 
 Refer to this wiki article for details on various settings supported by the client library.

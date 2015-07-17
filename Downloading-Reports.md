@@ -1,12 +1,12 @@
 # AdWords API: Downloading reports
 
-You can download AdWords API report using the [ReportUtilities](googleads/googleads-dotnet-lib/blob/master/src/AdWords/Util/Reports/ReportUtilities.cs) class. The typical usage is shown below:
+You can download AdWords API report using the [ReportUtilities](//github.com/googleads/googleads-dotnet-lib/blob/master/src/AdWords/Util/Reports/New/ReportUtilities.cs) class. The typical usage is shown below:
 
 ## Downloading report to memory
 
 ```C#
 ReportUtilities utilities = new ReportUtilities(user,
-    "v201502", definition);
+    "v201506", definition);
 using (ReportResponse reportResponse = utilities.GetResponse()) {
   reportResponse.Download();
   string reportText = reportResponse.Text;
@@ -24,7 +24,7 @@ string deflatedReportText = Encoding.UTF8.GetString(
 
 ```C#
 ReportUtilities utilities = new ReportUtilities(user,
-    "v201502", definition);
+    "v201506", definition);
 using (ReportResponse reportResponse = utilities.GetResponse()) {
   reportResponse.Save(filePath);
 }
@@ -34,7 +34,7 @@ using (ReportResponse reportResponse = utilities.GetResponse()) {
 
 ```C#
 ReportUtilities utilities = new ReportUtilities(user,
-    "v201502", definition);
+    "v201506", definition);
 using (ReportResponse response = utilities.GetResponse()) {
   using (StreamReader reader = new StreamReader(response.Stream)) {
     // Process your report here.
@@ -45,7 +45,7 @@ using (ReportResponse response = utilities.GetResponse()) {
 ## Downloading report asynchronously
 ```C#
 ReportUtilities utilities = new ReportUtilities(user,
-    "v201502", definition);
+    "v201506", definition);
 ReportResponse reportResponse = utilities.GetResponse();
 reportResponse.OnSuccess += delegate() {
   // Process the file.

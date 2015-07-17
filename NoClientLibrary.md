@@ -37,52 +37,51 @@ We recommend using an open source implementation of OAuth2 like [DotNet OpenAuth
 
 If you want to stick to raw HTTP calls and choose not to use SOAP code generators (like `wsdl.exe`) or any SOAP framework provided by Microsoft .NET, then you can construct the raw SOAP xml and POST it to the appropriate webservice endpoint. Some examples are given below:
 
-## AdWords API: Create a campaign
+## AdWords API: Get all campaigns
 
 ```C#
-private static void CreateCampaign() {
-  string authToken = GetOAuth2AccessToken();
+private static void GetAllCampaigns() {
+  string accessToken = GetOAuth2AccessToken();
   string requestXml = string.Format(@"
-      <?xml version='1.0' encoding='utf-8'?>
-      <soap:Envelope xmlns:soap='http://schemas.xmlsoap.org/soap/envelope/'
-          xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance'
-          xmlns:xsd='http://www.w3.org/2001/XMLSchema'>
-        <soap:Header>
-          <RequestHeader xmlns='https://adwords.google.com/api/adwords/cm/v201402’>
-            <authToken>{0}</authToken>
-            <clientCustomerId>{1}</clientCustomerId>
-            <developerToken>{2}</developerToken>
-            <userAgent>{3}</userAgent>
-          </RequestHeader>
-        </soap:Header>
-        <soap:Body>
-          <mutate xmlns='https://adwords.google.com/api/adwords/cm/v201402'>
-            <operations>
-              <operator>ADD</operator>
-              <operand>
-                <name>Interplanetary Cruise#111</name>
-                <status>PAUSED</status>
-                <budget>
-                  <period>DAILY</period>
-                  <amount>
-                    <microAmount>50000000</microAmount>
-                  </amount>
-                  <deliveryMethod>STANDARD</deliveryMethod>
-                </budget>
-                <biddingStrategy xsi:type='ManualCPC' />
-              </operand>
-            </operations>
-          </mutate>
-        </soap:Body>
-      </soap:Envelope>",
+      <?xml version="1.0" encoding="utf-8"?>
+        <soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"
+                       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                       xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+	  <soap:Header>
+	    <RequestHeader xmlns="https://adwords.google.com/api/adwords/cm/v201506">
+	      <developerToken xmlns="https://adwords.google.com/api/adwords/cm/v201506">{0}</developerToken>
+	      <clientCustomerId xmlns="https://adwords.google.com/api/adwords/cm/v201506">{1}</clientCustomerId>
+              <userAgent xmlns="https://adwords.google.com/api/adwords/cm/v201506">{2}</userAgent>
+	    </RequestHeader>
+	  </soap:Header>
+          <soap:Body>
+            <get xmlns="https://adwords.google.com/api/adwords/cm/v201506">
+              <serviceSelector>
+                <fields>Id</fields>
+                <fields>Name</fields>
+                <fields>Status</fields>
+                <paging>
+                  <startIndex>0</startIndex>
+                  <numberResults>500</numberResults>
+                </paging>
+              </serviceSelector>
+             </get>
+           </soap:Body>
+         </soap:Envelope>",
       "INSERT_CLIENT_CUSTOMER_ID_HERE",
-      "INSERT_DEVELOPER_TOKEN_HERE", "INSERT_USERAGENT_HERE").Trim();
+      "INSERT_DEVELOPER_TOKEN_HERE",
+      "INSERT_USERAGENT_HERE").Trim();
  
-  WebRequest webRequest = HttpWebRequest.Create(
-      "https://adwords.google.com/api/adwords/cm/v201402/CampaignService");
+   WebRequest webRequest = HttpWebRequest.Create(
+      "https://adwords.google.com/api/adwords/cm/v201506/CampaignService");
   webRequest.Method = "POST";
   webRequest.ContentType = "text/xml; charset=utf-8";
   webRequest.Headers.Add("SOAPAction", "");
+  
+  if (accessToken != null) {
+    webRequest.Headers.Add("Authorization", "Bearer " + accessToken);
+  }
+  
   byte[] postBytes = Encoding.UTF8.GetBytes(requestXml);
   webRequest.ContentLength = postBytes.Length;
  
@@ -98,7 +97,7 @@ private static void CreateCampaign() {
       xDoc.LoadXml(responseXml);
       XmlNamespaceManager xmlns = new XmlNamespaceManager(xDoc.NameTable);
       xmlns.AddNamespace("soap", "http://schemas.xmlsoap.org/soap/envelope/");
-      xmlns.AddNamespace("v201402", "https://adwords.google.com/api/adwords/cm/v201402");
+      xmlns.AddNamespace("v201506", "https://adwords.google.com/api/adwords/cm/v201506");
       XmlElement faultNode =
           (XmlElement) xDoc.SelectSingleNode("soap:Envelope/soap:Body/soap:Fault",
                xmlns);
@@ -106,7 +105,7 @@ private static void CreateCampaign() {
         // Something went wrong with API call. Parse faultNode for more details.
       } else {
         XmlElement mutateResponseNode = (XmlElement) xDoc.SelectSingleNode(
-            "soap:Envelope/soap:Body/v201402:mutateResponse", xmlns);
+            "soap:Envelope/soap:Body/v201506:mutateResponse", xmlns);
         // Parse mutateResponseNode contents to get the campaign id.
       }
     }

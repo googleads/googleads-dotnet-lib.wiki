@@ -14,7 +14,11 @@ Start OAuthTokenGenerator.exe. The welcome screen is as follows:
 
 ![Welcome screen](images/oauth2tokengenerator/image03.png)
 
-You need to provide the client id and secret you obtained from the above step. You also need to choose the APIs that your application plans to use. Tick all that apply. Now click OK. This will bring up a login screen. Login with your Google account credentials.
+You need to provide the client id and secret you obtained from the above step. You also need to choose the APIs that your application plans to use. Tick all that apply. Now click OK.
+
+> **Note**: If you are working with Location Extensions in AdWords API and need to populate the [OAuthInfo field](https://developers.google.com/adwords/api/docs/reference/latest/FeedService.PlacesLocationFeedData#oAuthInfo) of `PlacesLocationFeedData`, then select the 'AdWords API' Scope on this screen.
+
+This will bring up a login screen. Login with your Google account credentials.
 
 ![Login screen](images/oauth2tokengenerator/image01.png)
 

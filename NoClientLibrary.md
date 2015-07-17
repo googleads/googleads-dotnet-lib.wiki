@@ -131,11 +131,7 @@ private static void GetUsers() {
           <soap:Header>
             <RequestHeader xmlns='https://www.google.com/apis/ads/publisher/v201311'>
               <networkCode xmlns='https://www.google.com/apis/ads/publisher/v201311'>{0}</networkCode>
-              <applicationName xmlns='https://www.google.com/apis/ads/publisher/v201311'>{1}</applicationName>
-              <authentication xsi:type='OAuth' xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance'
-                  xmlns='https://www.google.com/apis/ads/publisher/v201311'>
-                <parameters>{2}</parameters>
-              </authentication>
+              <applicationName xmlns='https://www.google.com/apis/ads/publisher/v201505'>{1}</applicationName>
             </RequestHeader>
           </soap:Header>
           <soap:Body>
@@ -146,12 +142,13 @@ private static void GetUsers() {
             </getUsersByStatement>
           </soap:Body>
         </soap:Envelope>",
-        NETWORK_CODE, APPLICATION_NAME, accessToken).Trim();
+        NETWORK_CODE, APPLICATION_NAME).Trim();
  
   WebRequest webRequest = HttpWebRequest.Create("https://www.google.com/apis/ads/publisher/v201311/UserService");
   webRequest.Method = "POST";
   webRequest.ContentType = "text/xml; charset=utf-8";
   webRequest.Headers.Add("SOAPAction", "");
+  webRequest.Headers.Add("Authorization", string.Format("Bearer {0}", accessToken));
   byte[] postBytes = Encoding.UTF8.GetBytes(requestXml);
   webRequest.ContentLength = postBytes.Length;
  

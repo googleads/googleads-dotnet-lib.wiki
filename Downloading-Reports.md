@@ -56,3 +56,47 @@ reportResponse.OnSuccess += delegate() {
 };
 reportResponse.SaveAsync(filePath);
 ```
+
+# DFP API: Downloading reports
+
+You can download DFP API report using the [ReportUtilities](//github.com/googleads/googleads-dotnet-lib/blob/master/src/Dfp/Util/) class. The typical usage is shown below:
+
+## Run the report and set the download options
+```C#
+reportJob = reportService.runReportJob(reportJob);
+
+ReportUtilities reportUtilities = new ReportUtilities(reportService, reportJob.id);
+// Set download options.
+ReportDownloadOptions options = new ReportDownloadOptions();
+options.exportFormat = ExportFormat.CSV_DUMP;
+options.useGzipCompression = true;
+reportUtilities.reportDownloadOptions = options;
+```
+
+## Downloading report to disk
+
+```C#
+using (ReportResponse reportResponse = reportUtilities.GetResponse()) {
+  reportResponse.Save(filePath);
+}
+```
+
+## Streaming a report
+
+```C#
+using (ReportResponse response = reportUtilities.GetResponse()) {
+  using (StreamReader reader = new StreamReader(response.Stream)) {
+    // Process your report here.
+  }
+}
+```
+
+## Downloading report asynchronously
+
+```C#
+ReportResponse reportResponse = reportUtilities.GetResponse();
+reportResponse.OnSuccess += delegate() {
+  // Process the file.
+};
+reportResponse.SaveAsync(filePath);
+```

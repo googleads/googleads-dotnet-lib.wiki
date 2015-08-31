@@ -8,17 +8,21 @@ You can download AdWords API report using the [ReportUtilities](//github.com/goo
 ReportUtilities utilities = new ReportUtilities(user,
     "v201506", definition);
 using (ReportResponse reportResponse = utilities.GetResponse()) {
-  reportResponse.Download();
-  string reportText = reportResponse.Text;
+  byte[] reportBytes = reportResponse.Download();
+  string reportText = Encoding.UTF8.GetString(reportBytes);
 }
 ```
 
 If you were downloading in gzip format, this would look like:
 
 ```C#
-byte[] reportBytes = reportResponse.Contents;
-string deflatedReportText = Encoding.UTF8.GetString(
-    MediaUtilities.DeflateGZipData(reportResponse.Contents));
+ReportUtilities utilities = new ReportUtilities(user,
+    "v201506", definition);
+using (ReportResponse reportResponse = utilities.GetResponse()) {
+  byte[] reportBytes = reportResponse.Download();
+  string deflatedReportText = Encoding.UTF8.GetString(
+      MediaUtilities.DeflateGZipData(reportResponse.Contents));
+}
 ```
 ## Downloading report to disk
 

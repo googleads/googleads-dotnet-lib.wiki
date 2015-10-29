@@ -21,7 +21,6 @@ Modify your `App.config` to look like this:
 The section name and the configSource depends on the API for which you are specifying `configSource`.
 - For AdWords and AdxBuyer APIs, it should be `AdWordsApi` and `AdWordsApi.config` respectively.
 - For DFP API, it should be `DfpApi` and `DfpApi.config` respectively.
-- For DFA API, it should be `DfaApi` and `DfaApi.config` respectively.
 
 # Step 2: Specify the contents of your config file
 
@@ -38,7 +37,6 @@ The configuration node you move depends on the API for which you are specifying 
 
 - For AdWords and AdxBuyer APIs, the node to move is `AdWordsApi`.
 - For DFP API, the node to move is `DfpApi`.
-- For DFA API, the node to move is `DfaApi`.
 
 # Step 3: Fix the build rules in your csproj
 

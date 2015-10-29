@@ -15,19 +15,15 @@ The OAuth2 scopes for various Ads APIs are as follows:
   </tr>
   <tr>
     <td>AdWords API</td>
-    <td>https://adwords.google.com/api/adwords/</td>
+    <td>https://www.googleapis.com/auth/adwords</td>
   </tr>
   <tr>
     <td>DoubleClick Ad Exchange Buyer API</td>
-    <td>https://adwords.google.com/api/adwords/</td>
+    <td>https://www.googleapis.com/auth/adwords</td>
   </tr>
   <tr>
     <td>Google's DoubleClick for Publishers API</td>
-    <td>https://www.google.com/apis/ads/publisher</td>
-  </tr>
-  <tr>
-    <td>DoubleClick for Advertisers API</td>
-    <td>https://www.googleapis.com/auth/dfatrafficking</td>
+    <td>https://www.googleapis.com/auth/dfp</td>
   </tr>
 </table>
 
@@ -48,14 +44,14 @@ private static void GetAllCampaigns() {
                        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
                        xmlns:xsd="http://www.w3.org/2001/XMLSchema">
 	  <soap:Header>
-	    <RequestHeader xmlns="https://adwords.google.com/api/adwords/cm/v201506">
-	      <developerToken xmlns="https://adwords.google.com/api/adwords/cm/v201506">{0}</developerToken>
-	      <clientCustomerId xmlns="https://adwords.google.com/api/adwords/cm/v201506">{1}</clientCustomerId>
-              <userAgent xmlns="https://adwords.google.com/api/adwords/cm/v201506">{2}</userAgent>
+	    <RequestHeader xmlns="https://adwords.google.com/api/adwords/cm/v201509">
+	      <developerToken xmlns="https://adwords.google.com/api/adwords/cm/v201509">{0}</developerToken>
+	      <clientCustomerId xmlns="https://adwords.google.com/api/adwords/cm/v201509">{1}</clientCustomerId>
+              <userAgent xmlns="https://adwords.google.com/api/adwords/cm/v201509">{2}</userAgent>
 	    </RequestHeader>
 	  </soap:Header>
           <soap:Body>
-            <get xmlns="https://adwords.google.com/api/adwords/cm/v201506">
+            <get xmlns="https://adwords.google.com/api/adwords/cm/v201509">
               <serviceSelector>
                 <fields>Id</fields>
                 <fields>Name</fields>
@@ -73,7 +69,7 @@ private static void GetAllCampaigns() {
       "INSERT_USERAGENT_HERE").Trim();
  
    WebRequest webRequest = HttpWebRequest.Create(
-      "https://adwords.google.com/api/adwords/cm/v201506/CampaignService");
+      "https://adwords.google.com/api/adwords/cm/v201509/CampaignService");
   webRequest.Method = "POST";
   webRequest.ContentType = "text/xml; charset=utf-8";
   webRequest.Headers.Add("SOAPAction", "");
@@ -97,7 +93,7 @@ private static void GetAllCampaigns() {
       xDoc.LoadXml(responseXml);
       XmlNamespaceManager xmlns = new XmlNamespaceManager(xDoc.NameTable);
       xmlns.AddNamespace("soap", "http://schemas.xmlsoap.org/soap/envelope/");
-      xmlns.AddNamespace("v201506", "https://adwords.google.com/api/adwords/cm/v201506");
+      xmlns.AddNamespace("v201509", "https://adwords.google.com/api/adwords/cm/v201509");
       XmlElement faultNode =
           (XmlElement) xDoc.SelectSingleNode("soap:Envelope/soap:Body/soap:Fault",
                xmlns);
@@ -105,7 +101,7 @@ private static void GetAllCampaigns() {
         // Something went wrong with API call. Parse faultNode for more details.
       } else {
         XmlElement mutateResponseNode = (XmlElement) xDoc.SelectSingleNode(
-            "soap:Envelope/soap:Body/v201506:mutateResponse", xmlns);
+            "soap:Envelope/soap:Body/v201509:mutateResponse", xmlns);
         // Parse mutateResponseNode contents to get the campaign id.
       }
     }
@@ -181,138 +177,9 @@ private static void GetUsers() {
 }
 ```
 
-## DFA API: Get all ad types
-
-```C#
-static void Main(string[] args) {
-  string accessToken = GetOAuth2AccessToken();
-  string userName = "ENTER_YOUR_USER_NAME_HERE";
-  string applicationName = "ENTER_YOUR_APPLICATION_NAME_HERE";
-
-  string loginToken = GetLoginToken(userName, accessToken, applicationName);
-  GetAdTypes(userName, loginToken, applicationName);
-}
-
-private static void GetAdTypes(string userName, string loginToken, string applicationName) {
-  string requestXml = string.Format(@"
-    <?xml version='1.0' encoding='utf-8'?>
-      <soap:Envelope xmlns:soap='http://schemas.xmlsoap.org/soap/envelope/'
-                     xmlns:soapenc='http://schemas.xmlsoap.org/soap/encoding/'
-                     xmlns:tns='http://www.doubleclick.net/dfa-api/v1.19'
-                     xmlns:types='http://www.doubleclick.net/dfa-api/v1.19/encodedTypes'
-                     xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance'
-                     xmlns:xsd='http://www.w3.org/2001/XMLSchema'>
-        <soap:Header>
-          <wsse:Security xmlns:soap='http://schemas.xmlsoap.org/soap/envelope/'
-                         xmlns:wsse='http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd'
-                         soap:mustUnderstand='1'>
-            <wsse:UsernameToken>
-              <wsse:Username>{0}</wsse:Username>
-              <wsse:Password>{1}</wsse:Password>
-            </wsse:UsernameToken>
-          </wsse:Security>
-          <tns:RequestHeader xmlns:tns='http://www.doubleclick.net/dfa-api/v1.19'>
-            <tns:applicationName>{2}</tns:applicationName>
-          </tns:RequestHeader>
-        </soap:Header>
-        <soap:Body soap:encodingStyle='http://schemas.xmlsoap.org/soap/encoding/'>
-          <tns:getAdTypes/>
-        </soap:Body>
-      </soap:Envelope>",
-      userName, loginToken, applicationName).Trim();
-
-  string responseXml = MakeSoapCall(
-     "https://advertisersapi.doubleclick.net/v1.19/api/dfa-api/ad",
-      null,
-      requestXml);
-
-  // Parse the xml and display the results.
-}
-
-private static string GetLoginToken(string userName, string accessToken,
-    string applicationName) {
-  string requestXml = string.Format(@"
-      <?xml version='1.0' encoding='utf-8'?>
-      <soap:Envelope xmlns:soap='http://schemas.xmlsoap.org/soap/envelope/'
-                     xmlns:soapenc='http://schemas.xmlsoap.org/soap/encoding/'
-                     xmlns:tns='http://www.doubleclick.net/dfa-api/v1.19'
-                     xmlns:types='http://www.doubleclick.net/dfa-api/v1.19/encodedTypes'
-                     xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance'
-                     xmlns:xsd='http://www.w3.org/2001/XMLSchema'>
-        <soap:Header>
-          <tns:RequestHeader xmlns:tns='http://www.doubleclick.net/dfa-api/v1.19'>
-            <tns:applicationName>{0}</tns:applicationName>
-          </tns:RequestHeader>
-        </soap:Header>
-        <soap:Body soap:encodingStyle='http://schemas.xmlsoap.org/soap/encoding/'>
-          <tns:authenticate>
-            <username xsi:type='xsd:string'>{1}</username>
-          </tns:authenticate>
-        </soap:Body>
-      </soap:Envelope>",
-      applicationName, userName).Trim();
-
-  string responseXml = MakeSoapCall(
-      "https://advertisersapi.doubleclick.net/v1.19/api/dfa-api/login",
-      accessToken,
-      requestXml);
-
-  XmlDocument xDoc = new XmlDocument();
-  xDoc.LoadXml(responseXml);
-
-  return xDoc.DocumentElement.SelectSingleNode("descendant::token").InnerText;
-}
-
-private static string MakeSoapCall(string url, string accessToken, string requestXml) {
-  WebRequest webRequest = HttpWebRequest.Create(url);
-  webRequest.Method = "POST";
-  webRequest.ContentType = "text/xml; charset=utf-8";
-  webRequest.Headers.Add("SOAPAction", "");
-  if (accessToken != null) {
-    webRequest.Headers.Add("Authorization", "Bearer " + accessToken);
-  }
-
-  byte[] postBytes = Encoding.UTF8.GetBytes(requestXml);
-  webRequest.ContentLength = postBytes.Length;
-
-  using (Stream strmReq = webRequest.GetRequestStream()) {
-    strmReq.Write(postBytes, 0, postBytes.Length);
-  }
-  WebResponse response = null;
-  try {
-    response = webRequest.GetResponse();
-  } catch (WebException e) {
-    if (e.Response != null) {
-      response = e.Response;
-    } else {
-      throw;
-    }
-  }
-
-  using (StreamReader reader = new StreamReader(response.GetResponseStream())) {
-    string responseXml = reader.ReadToEnd();
-    XmlDocument xDoc = new XmlDocument();
-    xDoc.LoadXml(responseXml);
-    XmlNamespaceManager xmlns = new XmlNamespaceManager(xDoc.NameTable);
-    xmlns.AddNamespace("soap", "http://schemas.xmlsoap.org/soap/envelope/");
-    XmlElement faultNode =
-        (XmlElement) xDoc.SelectSingleNode("soap:Envelope/soap:Body/soap:Fault", xmlns);
-    if (faultNode != null) {
-      // Something went wrong with API call. Parse faultNode for more details.
-      throw new Exception(string.Format("Something went wrong. See the xml. \n{0}",
-          faultNode.OuterXml));
-    } else {
-      return responseXml;
-    }
-  }
-}
-```
-
 ## Using wsdl.exe
 
 This is the approach taken by most developers, given the amount of support that Microsoft .NET framework provides for making SOAP calls. However, Visual Studio doesn't generate a stub class that can readily be used by a C# program for AdWords, AdXBuyer and DFP APIs. You need to edit the auto-generated code by hand to make it work properly with your code. A detailed discussion of the required changes and workarounds is beyond the scope of this guide.
-
-Visual Studio can generate correct stub classes for DFA API wsdls, but it uses WSE3 extensions that aren’t supported in Mono.
 
 ## Downloading AdWords API Reports
 

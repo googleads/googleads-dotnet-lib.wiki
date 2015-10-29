@@ -12,7 +12,6 @@ Settings specific to a supported API are stored under its own node:
 
 - Settings for AdWords API and AdxBuyer APIs are stored under the `AdWordsApi` node
 - Settings for DFP API is stored under the `DfpApi` node
-- Settings for DFA API is stored under the `DfaApi` node
 
 # Logging
 
@@ -178,19 +177,6 @@ The following settings are specific to DFP API.
 
 - **ApplicationName**: Set this to your DFP API application name.
 - **NetworkCode**: Set your DFP API network code here.
-
-# DFA API configuration
-
-The following settings are specific to DFA API.
-
-- **ApplicationName**: Set this to a string of your choice, ideally your company name, application name or any other unique string.
-- **DfaApi.Server**: Set this to the url of the server you are making API calls to.
-
-The following settings apply when using `LoginService` as authorization method for DFA API. When using this setting, you should comment out all the settings that are specific to OAuth2 authentication mechanism.
-
-- **AuthorizationMethod**: This should be set to `LoginService`.
-- **DfaUserName**: The DFA user name.
-- **DfaPassword**: The DFA password.
 
 # Miscellaneous settings
 

@@ -7,7 +7,6 @@ This guide gives a brief overview of how to get started with the Ads API client 
 The most important classes in the Ads API .NET library are the `AdsUser` classes. `AdsUser` classes typically encapsulate a single account in the corresponding Ads system. For example,
 - `AdWordsUser` class encapsulates an AdWords or a DoubleClick Ad Exchange Buyer (AdxBuyer) account.
 - `DfpUser` class encapsulates a single DoubleClick for Publishers (DFP) account.
-- `DfaUser` class encapsulates a single DoubleClick for Advertisers (DFA) account.
 
 `AdsUser` allows you to create a pre-configured service class that can be used for making API calls. 
 
@@ -44,7 +43,6 @@ All the Ads APIs use OAuth2 as authentication mechanism. Refer to [this wiki art
 
 - `AdWordsAppConfig` configures an `AdWordsUser` instance
 - `DfpAppConfig` configures a `DfpUser` instance
-- `DfaAppConfig` configures a `DfaUser` instance
 
 You can use the `Config` property of the `AdsUser` object to configure that user at runtime. E.g.:
 
@@ -109,7 +107,7 @@ public void addAdGroups(object data) {
 # Handling errors
 Not all API calls will succeed, the server can throw errors if your API calls will fail for some reason. It is important to capture API errors and handle them appropriately.
 
-AdWords, AdxBuyer and DFP APIs provide detailed error objects to help you figure out what went wrong, whereas DFA API only gives you an error code. Here are some examples of error handling code:
+AdWords, AdxBuyer and DFP APIs provide detailed error objects to help you figure out what went wrong. Here are some examples of error handling code:
 
 ## AdWords, AdxBuyer APIs
 
@@ -161,21 +159,6 @@ try {
       // Handle FeatureError
     }
   }
-}
-```
-
-## DFA API 
-
-```C#
-try {
-  // Get the campaigns.
-  CampaignRecordSet recordSet = service.getCampaignsByCriteria(searchCriteria);
-} catch (DfaApiException e) {
-  ErrorCode errorCode = e.ErrorCode;
-  int errorNumber = errorCode.Code;
-  string errorDescription = errorCode.Description;
-  // More error handling code goes here
-  ...
 }
 ```
 

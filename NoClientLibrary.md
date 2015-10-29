@@ -1,6 +1,6 @@
 # Overview
 
-We recommend using the Ads API .NET library to make calls to the [AdWords API](https://developers.google.com/adwords/api/), [DoubleClick Ad Exchange Buyer API](https://developers.google.com/ad-exchange/buyer-soap/), [Google's DoubleClick for Publishers API](https://developers.google.com/doubleclick-publishers/), and [DoubleClick for Advertisers API](https://developers.google.com/doubleclick-advertisers/) with .NET languages (C#, VB.NET, etc.). But in case you don't want to use the client library, but rather want to write your own custom solution, this document explains how you can get that done. All the code samples are written in C#, but can be easily translated to VB.NET or Managed C++.
+We recommend using the Ads API .NET library to make calls to the [AdWords API](https://developers.google.com/adwords/api/), [DoubleClick Ad Exchange Buyer API](https://developers.google.com/ad-exchange/buyer-soap/) and [Google's DoubleClick for Publishers API](https://developers.google.com/doubleclick-publishers/) with .NET languages (C#, VB.NET, etc.). But in case you don't want to use the client library, but rather want to write your own custom solution, this document explains how you can get that done. All the code samples are written in C#, but can be easily translated to VB.NET or Managed C++.
 
 # Getting an OAuth2 token
 

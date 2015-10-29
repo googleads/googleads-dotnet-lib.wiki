@@ -40,14 +40,12 @@ Depending on your use case, you need to pick one of the following three configur
 - If you are an advertiser (or an agency) who manages your accounts using a single (or a few) Google accounts, you should normally go for this option regardless of whether your application is a web application or not.
   - In AdWords, this means you manage multiple accounts, all linked under a single (or a few) root MCC.
   - In DFP, this means you manage multiple Networks, all associated with a single (or a few) Google account.
-  - In DFA, this means you manage multiple Users, all associated with a single (or a few) Google account.
 
 - If you are an advertiser who is also a Google Apps user, and you manage Ads accounts only for users in your Google Apps domain, you may also consider the Service accounts option (see below).
 
 - If you are a third-party application provider who manages accounts on behalf of other customers, and your application is native (e.g. Windows Form-based application), then you should consider this option.
   - In AdWords, this means you manage multiple accounts, which may all be standalone Advertiser accounts, or MCC hierarchies. You provide your users with a login screen where they can log in with their AdWords credentials and manage their AdWords accounts.
   - In DFP, this means you manage multiple Networks, which belongs to different Google accounts. You provide your users with a login screen where they can login using their DFP credentials, pick a Network and manage it.
-  - In DFA, this means you manage multiple Users, which belongs to different Google accounts. You provide your users with a login screen where they can login using their Google Credentials, pick a User and then manage that DFA account.
 
 The screen for creating a client ID for a native application is shown below:
 
@@ -63,7 +61,6 @@ If you are a third-party application provider who manages accounts on behalf of 
 
 - In AdWords, this means you manage multiple accounts, which may all be standalone Advertiser accounts, or MCC hierarchies. You provide your users with a login screen where they can log in with their AdWords credentials and manage their AdWords accounts.
 - In DFP, this means you manage multiple Networks, which belongs to different Google accounts. You provide your users with a login screen where they can log in using their DFP credentials, pick a Network and manage it.
-- In DFA, this means you manage multiple Users, which belongs to different Google accounts. You provide your users with a login screen where they can log in using their Google Credentials, pick a User and then manage that DFA account.
 
 The screen for creating a client ID for a web application is shown below:
 

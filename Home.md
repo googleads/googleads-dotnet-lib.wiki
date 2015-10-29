@@ -6,7 +6,7 @@ The README file for the library can be found [here](https://github.com/googleads
 
 # End-to-End demo applications
 
-We have end-to-end ASP.NET applications for [AdWords API](https://github.com/googleads/googleads-dotnet-lib/tree/master/examples/AdWords/CSharp/OAuth), [DFP API](https://github.com/googleads/googleads-dotnet-lib/tree/master/examples/Dfp/CSharp/OAuth) and [DFA API](https://github.com/googleads/googleads-dotnet-lib/tree/master/examples/Dfa/CSharp/OAuth).
+We have end-to-end ASP.NET applications for [AdWords API](https://github.com/googleads/googleads-dotnet-lib/tree/master/examples/AdWords/CSharp/OAuth) and [DFP API](https://github.com/googleads/googleads-dotnet-lib/tree/master/examples/Dfp/CSharp/OAuth).
 
 # OAuth2
 
@@ -35,7 +35,7 @@ See [this guide](https://github.com/googleads/googleads-dotnet-lib/wiki/How-to-b
 
 # NoClientLibrary
 
-If you are interested in making API calls without using the client library, then you can refer to your [NoClientLibrary wiki](https://github.com/googleads/googleads-dotnet-lib/wiki/NoClientLibrary). There are specific sections on [getting an OAuth2 token](https://github.com/googleads/googleads-dotnet-lib/wiki/NoClientLibrary#getting-an-oauth2-token), making calls to [AdWords API services](https://github.com/googleads/googleads-dotnet-lib/wiki/NoClientLibrary#adwords-api-create-a-campaign) and [reports](https://github.com/googleads/googleads-dotnet-lib/wiki/NoClientLibrary#downloading-adwords-api-reports), [DFP API services](https://github.com/googleads/googleads-dotnet-lib/wiki/NoClientLibrary#dfp-api-get-all-users) and [DFA API services](https://github.com/googleads/googleads-dotnet-lib/wiki/NoClientLibrary#dfa-api-get-all-ad-types).
+If you are interested in making API calls without using the client library, then you can refer to your [NoClientLibrary wiki](https://github.com/googleads/googleads-dotnet-lib/wiki/NoClientLibrary). There are specific sections on [getting an OAuth2 token](https://github.com/googleads/googleads-dotnet-lib/wiki/NoClientLibrary#getting-an-oauth2-token), making calls to [AdWords API services](https://github.com/googleads/googleads-dotnet-lib/wiki/NoClientLibrary#adwords-api-create-a-campaign) and [reports](https://github.com/googleads/googleads-dotnet-lib/wiki/NoClientLibrary#downloading-adwords-api-reports) and [DFP API services](https://github.com/googleads/googleads-dotnet-lib/wiki/NoClientLibrary#dfp-api-get-all-users).
 
 
 AdWords Utilities: Documentation about how to use existing AdWords helper classes

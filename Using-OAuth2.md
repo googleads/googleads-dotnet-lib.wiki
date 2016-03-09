@@ -1,6 +1,6 @@
 # Introduction
 
-All the Ads APIs use OAuth 2.0 as its authentication mechanism. This wiki article explains how to add OAuth support for your Ads API application when using Ads API .NET client libraries. Note that the code shows how this is done for `AdWordsUser` and `AdWordsAppConfig`, but the code is similar for other APIs. (e.g. `DfpUser` and `DfpAppConfig`).
+All the Ads APIs use OAuth2 as its authentication mechanism. This wiki article explains how to add OAuth support for your Ads API application when using Ads API .NET client libraries. Note that the code shows how this is done for `AdWordsUser` and `AdWordsAppConfig`, but the code is similar for other APIs. (e.g. `DfpUser` and `DfpAppConfig`).
 
 # Get your OAuth2 Client id and secret
 

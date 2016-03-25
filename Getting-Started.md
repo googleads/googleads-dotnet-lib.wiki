@@ -25,13 +25,13 @@ All the `AdsUser` classes provide a `GetService` method that can be used to crea
 
 ```C#
 CampaignService campaignService = (CampaignService) user.GetService(
-    AdWordsService.v201506.CampaignService);
+    AdWordsService.v201603.CampaignService);
 // Now make calls to CampaignService.
 ```
 
 We provide one `AdsService` class per supported API, that enumerates all the supported API versions and services. The `GetService` method accepts these enumeration objects as argument when creating the service.
 
-For example, `AdWordsService` enumerates all the supported versions and services for the AdWords API. To create an instance of `CampaignService` for version `v201506` of AdWords API, you need to call `AdWordsUser.GetService` method with `AdWordsService.v201506.CampaignService` as the argument, as shown earlier.
+For example, `AdWordsService` enumerates all the supported versions and services for the AdWords API. To create an instance of `CampaignService` for version `v201603` of AdWords API, you need to call `AdWordsUser.GetService` method with `AdWordsService.v201603.CampaignService` as the argument, as shown earlier.
 
 # Authenticating your API calls
 
@@ -56,12 +56,23 @@ AdWordsAppConfig config = (AdWordsAppConfig) user.Config;
 user.Config.clientCustomerId = "123-456-7890";
 ```
 
+Another option is to use the constructor that accepts an `AdWordsAppConfig` instance. E.g.
+```C#
+// Create a config object with the values in App.config.
+AdWordsAppConfig config = new AdWordsAppConfig();
+
+// Override any specific setting you wish to change.
+user.Config.clientCustomerId = "123-456-7890";
+
+AdWordsUser user = new AdWordsUser(config);
+```
+
 Note that any configuration change you make to an `AdsUser` object doesn’t affect the service instances created by that `AdsUser` earlier. For example,
 
 ```C#
 AdWordsUser user = new AdWordsUser();
 CampaignService campaignService = (CampaignService) user.GetService(
-    AdWordsService.v201506.CampaignService);
+    AdWordsService.v201603.CampaignService);
 
 // Override a specific setting at runtime. This will not affect the campaignService
 // instance that was created earlier.
@@ -70,7 +81,7 @@ user.Config.clientCustomerId = "123-456-7890";
 
 // Create an AdGroupService instance with the updated configuration
 AdGroupService adGroupService = (AdGroupService) user.GetService(
-    AdWordsService.v201506.AdGroupService);
+    AdWordsService.v201603.AdGroupService);
 ```
 
 Refer to this wiki article for details on various settings supported by the client library.

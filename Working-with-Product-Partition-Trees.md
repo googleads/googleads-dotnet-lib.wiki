@@ -24,7 +24,8 @@ There are two ways of creating a product partition tree.
 
 You can use the `DownloadAdGroupTree` method to download a product partition tree from a given ad group as follows:
 
-    ProductPartitionTree partitionTree = ProductPartitionTree.DownloadAdGroupTree(user, adGroupId);
+    ProductPartitionTree partitionTree =
+        ProductPartitionTree.DownloadAdGroupTree(user, adGroupId);
 
 ## 2. Build the tree from an existing set of criteria
 
@@ -134,8 +135,10 @@ The following code snippet shows the usage of these methods:
 
 Once you have made all the tree transformations, you can generate a list of operations corresponding to the changes you made using the `GetMutateOperations` method of the product partition tree, and then use [AdGroupCriterionService.mutate](https://developers.google.com/adwords/api/docs/reference/latest/AdGroupCriterionService#mutate) method to push the changes to AdWords. The following code snippet shows how this may be done.
 
-    // Make the mutate request, using the operations returned by the ProductPartitionTree.
-    AdGroupCriterionOperation[] mutateOperations = partitionTree.GetMutateOperations();
+    // Make the mutate request, using the operations returned by
+    // the ProductPartitionTree.
+    AdGroupCriterionOperation[] mutateOperations =
+        partitionTree.GetMutateOperations();
 
     if (mutateOperations.Length == 0) {
       Console.WriteLine("Skipping the mutate call because the original " +

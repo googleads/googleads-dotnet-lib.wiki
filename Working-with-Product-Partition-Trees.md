@@ -80,16 +80,14 @@ The `ProductDimensions` class provides factory methods to help create various `P
 
 | Method | Description |
 | -------|-------------|
-| `CreateType(ProductDimensionType productDimensionType, string productTypeValue)`<br>`CreateType(ProductDimensionType productDimensionType)` | Creates a new `ProductType` node. |
-| `CreateCanonicalCondition(ProductCanonicalConditionCondition condition)`<br>
-`CreateCanonicalCondition()` | Creates a new ProductCanonicalCondition node. |
-| `CreateBiddingCategory(ProductDimensionType productDimensionType, long biddingCategoryId)<br>
-`CreateBiddingCategory(ProductDimensionType productDimensionType)` | Creates a ProductBiddingCategory node. |
-| `CreateOfferId(string offerId)`<br>`CreateOfferId()` | Creates a ProductOfferId node. |
-| `CreateBrand(string brand)`<br>`CreateBrand()` | Creates a ProductBrand node. |
-| `CreateCustomAttribute(ProductDimensionType productDimensionType, string attributeValue)`<br>`CreateCustomAttribute(ProductDimensionType productDimensionType)` | Creates a ProductCustomAttribute node |
-| `CreateChannel(ShoppingProductChannel channel)`<br>`CreateChannel()` | Creates a ProductChannel node. |
-| `CreateChannelExclusivity(ShoppingProductChannelExclusivity channelExclusivity)`<br>`CreateChannelExclusivity()` | Creates a ProductChannelExclusivity node. |
+| `CreateType(ProductDimensionType productDimensionType, string productTypeValue)`<br>`CreateType(ProductDimensionType productDimensionType)` | Creates a new [ProductType](https://developers.google.com/adwords/api/docs/reference/latest/AdGroupCriterionService.ProductType) node. |
+| `CreateCanonicalCondition(ProductCanonicalConditionCondition condition)`<br>`CreateCanonicalCondition()` | Creates a new [ProductCanonicalCondition](https://developers.google.com/adwords/api/docs/reference/latest/AdGroupCriterionService.ProductCanonicalCondition) node. |
+| `CreateBiddingCategory(ProductDimensionType productDimensionType, long biddingCategoryId)`<br>`CreateBiddingCategory(ProductDimensionType productDimensionType)` | Creates a [ProductBiddingCategory](https://developers.google.com/adwords/api/docs/reference/latest/CampaignCriterionService.ProductBiddingCategory) node. |
+| `CreateOfferId(string offerId)`<br>`CreateOfferId()` | Creates a [ProductOfferId](https://developers.google.com/adwords/api/docs/reference/latest/AdGroupCriterionService.ProductOfferId) node. |
+| `CreateBrand(string brand)`<br>`CreateBrand()` | Creates a [ProductBrand](https://developers.google.com/adwords/api/docs/reference/latest/AdGroupCriterionService.ProductBrand) node. |
+| `CreateCustomAttribute(ProductDimensionType productDimensionType, string attributeValue)`<br>`CreateCustomAttribute(ProductDimensionType productDimensionType)` | Creates a [ProductCustomAttribute](https://developers.google.com/adwords/api/docs/reference/latest/AdGroupCriterionService.ProductCustomAttribute) node |
+| `CreateChannel(ShoppingProductChannel channel)`<br>`CreateChannel()` | Creates a [ProductChannel](https://developers.google.com/adwords/api/docs/reference/latest/AdGroupCriterionService.ProductChannel) node. |
+| `CreateChannelExclusivity(ShoppingProductChannelExclusivity channelExclusivity)`<br>`CreateChannelExclusivity()` | Creates a [ProductChannelExclusivity](https://developers.google.com/adwords/api/docs/reference/latest/AdGroupCriterionService.ProductChannelExclusivity) node. |
 
 Every `Subdivision` node should have a catch-all node called the **Everything else** node. In the table above, the second function in each row creates an **Everything else** node for the corresponding product dimension.
 

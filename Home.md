@@ -13,7 +13,7 @@ We have end-to-end ASP.NET applications for [AdWords API](https://github.com/goo
 All Ads APIs use OAuth2 as its authentication mechanism. We have multiple guides on this topic, and recommend reading them in the following order.
 -  [How to create an OAuth2 client ID and secret](https://github.com/googleads/googleads-dotnet-lib/wiki/How-to-create-OAuth2-client-id-and-secret): Refer to the Google Developer Console walkthrough guide to create an OAuth2 client ID and secret.
 -  If your application works only with one Google login account, then you can generate OAuth2 credentials for that account using [OAuth2 Token Generator](https://github.com/googleads/googleads-dotnet-lib/wiki/Using-OAuthTokenGenerator).
--  If your application does an end-to-end integration and accepts user credentials at runtime, then you'd need to know more about how OAuth2 works in the client library. Refer to our detailed [OAuth2 guide](https://github.com/googleads/googleads-dotnet-lib/wiki/Using-OAuth2) as well as demo applications to learn more details.
+-  If your application does an end-to-end integration and accepts user credentials at runtime, then you'd need to know more about how OAuth2 works in the client library. Refer to our detailed [guide](https://github.com/googleads/googleads-dotnet-lib/wiki/Using-OAuth2) as well as demo applications to learn more details.
 
 # Configuring the client library
 

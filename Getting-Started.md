@@ -5,7 +5,7 @@ This guide gives a brief overview of how to get started with the Ads API client 
 # Understanding the Ads user classes
 
 The most important classes in the Ads API .NET library are the `AdsUser` classes. `AdsUser` classes typically encapsulate a single account in the corresponding Ads system. For example,
-- `AdWordsUser` class encapsulates an AdWords or a DoubleClick Ad Exchange Buyer (AdxBuyer) account.
+- `AdWordsUser` class encapsulates an AdWords account.
 - `DfpUser` class encapsulates a single DoubleClick for Publishers (DFP) account.
 
 `AdsUser` allows you to create a pre-configured service class that can be used for making API calls. 
@@ -123,7 +123,7 @@ Not all API calls will succeed, the server can throw errors if your API calls wi
 
 AdWords and DFP APIs provide detailed error objects to help you figure out what went wrong. Here are some examples of error handling code:
 
-## AdWords, AdxBuyer APIs
+## AdWords API
 
 ```C#
 try {

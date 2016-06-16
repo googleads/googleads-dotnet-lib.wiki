@@ -133,6 +133,7 @@ These settings are common to client libraries, and not tied to an API version.
 - **ProxyPassword**: Set this to the password of `ProxyUser` if you set a value for `ProxyUser`.
 - **ProxyDomain**: Set this to the domain for `ProxyUser` if your proxy server requires one to be set.
 - **EnableGzipCompression**: Set this to true to use HTTP compression while talking to the Adwords server.
+- **IncludeUtilitiesInUserAgent**: Set this value to true to allow the client library to append the list of identifiers for various utility classes used in the client library, as part of the user agent.
 
 # OAuth2 configuration
 
@@ -149,12 +150,17 @@ If you are using `OAuth2Mode == APPLICATION`, then you need to set the following
 - **OAuth2RefreshToken**: Set this value to a pre-generated OAuth2 refresh token if you wish to reuse OAuth2 tokens. This setting is optional.
 - **OAuth2RedirectUri**: Set this value to the OAuth2 redirect url. This setting is optional.
 
+See the following guides for more details:
+- [API access on behalf of your clients (webflow)](https://github.com/googleads/googleads-dotnet-lib/wiki/API-access-on-behalf-of-your-clients-(web-flow))
+- [API access using own credentials (installed application flow)](https://github.com/googleads/googleads-dotnet-lib/wiki/API-access-using-own-credentials-(installed-application-flow))
+
 If you are using `OAuth2Mode == SERVICE_ACCOUNT`, then you need to set the following additional configuration keys.
 
-- **OAuth2ServiceAccountEmail**: Set this value to the service account email being used to make calls.
 - **OAuth2PrnEmail**: Set this value to the login email of the account you are impersonating.
-- **OAuth2JwtCertificatePath**: Set this value to the OAuth2 JWT certficate path.
-- **OAuth2JwtCertificatePassword**: Set this value to the OAuth2 JWT certificate password.
+- **OAuth2SecretsJsonPath**: Set this value to the OAuth2 JSON configuration file path.
+
+See the following guide for more details:
+- [API access using own credentials (server-to-server flow)](https://github.com/googleads/googleads-dotnet-lib/wiki/API-access-using-own-credentials-(server-to-server-flow))
 
 # AdWords API configuration
 
@@ -170,6 +176,7 @@ The following settings are specific to [ReportUtilities](/googleads/googleads-do
  - **SkipReportSummary**: Set this flag to skip the report summary footer in CSV, TSV or their gzipped formats.
  - **SkipColumnHeader**: Set this flag to skip the report column headers in CSV, TSV or their gzipped formats.
  - **IncludeZeroImpressions**: Set this flag to include zero impression rows when downloading a report. If this setting is commented out, then the server behaves as explained in         https://developers.google.com/adwords/api/docs/guides/zero-impression-reports#default_behavior.
+ - **UseRawEnumValues**: Set this flag to return enum values as actual enum values instead of display values when downloading a report. If this setting is commented out, then the server behaves as explained in https://developers.google.com/adwords/api/docs/guides/reporting#request-headers.
 
 # DFP API configuration
 

@@ -1,12 +1,13 @@
 #Introduction
 
-`OAuthTokenGenerator` is a Windows application that is distributed with Ads API .NET libraries. It allows you to generate a refresh token when you use a Native application flow while implementing OAuth2 protocol for your application.
+`OAuthTokenGenerator` is a Windows application that is distributed with Ads API .NET libraries. It allows you to generate a refresh token when you [access API using your own credentials (installed application flow)]( /googleads/googleads-dotnet-lib/wiki/API-access-using-own-credentials-(installed-application-flow)).
 
 To get this application, download the [latest](/googleads/googleads-dotnet-lib/releases/latest) binary distribution of the client library, and look within `\lib` folder of the zipped file.
 
 #Create an OAuth2 client ID
 
-Follow the instructions in this [wiki article](How-to-create-OAuth2-client-id-and-secret) to create a project on the Google Developers Console, and create an OAuth2 client ID for a native application.
+Follow the steps for the product you're using to generate a client ID and secret, then come back to this page.
+- [AdWords](https://developers.google.com/adwords/api/docs/guides/authentication#2_create_a_client_id_and_client_secret)
 
 #Generate a refresh token
 

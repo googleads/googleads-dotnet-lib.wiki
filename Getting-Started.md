@@ -14,34 +14,19 @@ The most important classes in the Ads API .NET library are the `AdsUser` classes
 
 All the `AdsUser` classes provide a default constructor that creates a user object using the settings specified in your application’s `App.config / Web.config`. Refer to [this wiki article](/googleads/googleads-dotnet-lib/wiki/Understanding-App.config) for details on various settings supported in the client library.
 
-## AdWords API
 ```C#
 // Create a new AdWordsUser with the App.config settings.
 AdWordsUser user = new AdWordsUser();
-```
-
-## DFP API
-```C#
-// Create a new DfpUser with the App.config settings.
-DfpUser user = new DfpUser();
 ```
 
 # Creating a service
 
 All the `AdsUser` classes provide a `GetService` method that can be used to create an Ads service. All Ads services are derived from the `AdsSoapClient` class.
 
-## AdWords API
 ```C#
 CampaignService campaignService = (CampaignService) user.GetService(
     AdWordsService.v201603.CampaignService);
 // Now make calls to CampaignService.
-```
-
-## DFP API
-```C#
-CompanyService companyService = (CompanyService) user.GetService(
-    AdWordsService.v201605.CompanyService);
-// Now make calls to CompanyService.
 ```
 
 We provide one `AdsService` class per supported API, that enumerates all the supported API versions and services. The `GetService` method accepts these enumeration objects as argument when creating the service.

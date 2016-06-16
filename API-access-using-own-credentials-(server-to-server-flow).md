@@ -15,7 +15,7 @@ Configure the following keys in your `App.config / Web.config`.
 
 ```XML
 <add key="OAuth2Mode" value="SERVICE_ACCOUNT" />
-<add key="OAuth2ServiceAccountEmail" value="INSERT_OAUTH2_SERVICE_ACCOUNT_EMAIL_HERE" />
+<add key="OAuth2PrnEmail" value="INSERT_OAUTH2_USER_EMAIL_HERE" />
 <add key="OAuth2SecretsJsonPath" value="INSERT_OAUTH2_SECRETS_JSON_FILE_PATH_HERE" />
 ```
 

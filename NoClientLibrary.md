@@ -1,6 +1,6 @@
 # Overview
 
-We recommend using the Ads API .NET library to make calls to the [AdWords API](https://developers.google.com/adwords/api/), [DoubleClick Ad Exchange Buyer API](https://developers.google.com/ad-exchange/buyer-soap/) and [Google's DoubleClick for Publishers API](https://developers.google.com/doubleclick-publishers/) with .NET languages (C#, VB.NET, etc.). But in case you don't want to use the client library, but rather want to write your own custom solution, this document explains how you can get that done. All the code samples are written in C#, but can be easily translated to VB.NET or Managed C++.
+We recommend using the Ads API .NET library to make calls to the [AdWords API](https://developers.google.com/adwords/api/) and [Google's DoubleClick for Publishers API](https://developers.google.com/doubleclick-publishers/) with .NET languages (C#, VB.NET, etc.). But in case you don't want to use the client library, but rather want to write your own custom solution, this document explains how you can get that done. All the code samples are written in C#, but can be easily translated to VB.NET or Managed C++.
 
 # Getting an OAuth2 token
 
@@ -15,10 +15,6 @@ The OAuth2 scopes for various Ads APIs are as follows:
   </tr>
   <tr>
     <td>AdWords API</td>
-    <td>https://www.googleapis.com/auth/adwords</td>
-  </tr>
-  <tr>
-    <td>DoubleClick Ad Exchange Buyer API</td>
     <td>https://www.googleapis.com/auth/adwords</td>
   </tr>
   <tr>
@@ -44,14 +40,14 @@ private static void GetAllCampaigns() {
                        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
                        xmlns:xsd="http://www.w3.org/2001/XMLSchema">
 	  <soap:Header>
-	    <RequestHeader xmlns="https://adwords.google.com/api/adwords/cm/v201509">
-	      <developerToken xmlns="https://adwords.google.com/api/adwords/cm/v201509">{0}</developerToken>
-	      <clientCustomerId xmlns="https://adwords.google.com/api/adwords/cm/v201509">{1}</clientCustomerId>
-              <userAgent xmlns="https://adwords.google.com/api/adwords/cm/v201509">{2}</userAgent>
+	    <RequestHeader xmlns="https://adwords.google.com/api/adwords/cm/v201605">
+	      <developerToken xmlns="https://adwords.google.com/api/adwords/cm/v201605">{0}</developerToken>
+	      <clientCustomerId xmlns="https://adwords.google.com/api/adwords/cm/v201605">{1}</clientCustomerId>
+              <userAgent xmlns="https://adwords.google.com/api/adwords/cm/v201605">{2}</userAgent>
 	    </RequestHeader>
 	  </soap:Header>
           <soap:Body>
-            <get xmlns="https://adwords.google.com/api/adwords/cm/v201509">
+            <get xmlns="https://adwords.google.com/api/adwords/cm/v201605">
               <serviceSelector>
                 <fields>Id</fields>
                 <fields>Name</fields>
@@ -69,7 +65,7 @@ private static void GetAllCampaigns() {
       "INSERT_USERAGENT_HERE").Trim();
  
    WebRequest webRequest = HttpWebRequest.Create(
-      "https://adwords.google.com/api/adwords/cm/v201509/CampaignService");
+      "https://adwords.google.com/api/adwords/cm/v201605/CampaignService");
   webRequest.Method = "POST";
   webRequest.ContentType = "text/xml; charset=utf-8";
   webRequest.Headers.Add("SOAPAction", "");
@@ -93,7 +89,7 @@ private static void GetAllCampaigns() {
       xDoc.LoadXml(responseXml);
       XmlNamespaceManager xmlns = new XmlNamespaceManager(xDoc.NameTable);
       xmlns.AddNamespace("soap", "http://schemas.xmlsoap.org/soap/envelope/");
-      xmlns.AddNamespace("v201509", "https://adwords.google.com/api/adwords/cm/v201509");
+      xmlns.AddNamespace("v201605", "https://adwords.google.com/api/adwords/cm/v201605");
       XmlElement faultNode =
           (XmlElement) xDoc.SelectSingleNode("soap:Envelope/soap:Body/soap:Fault",
                xmlns);
@@ -101,7 +97,7 @@ private static void GetAllCampaigns() {
         // Something went wrong with API call. Parse faultNode for more details.
       } else {
         XmlElement mutateResponseNode = (XmlElement) xDoc.SelectSingleNode(
-            "soap:Envelope/soap:Body/v201509:mutateResponse", xmlns);
+            "soap:Envelope/soap:Body/v201605:mutateResponse", xmlns);
         // Parse mutateResponseNode contents to get the campaign id.
       }
     }
@@ -125,13 +121,13 @@ private static void GetUsers() {
             xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance'
             xmlns:xsd='http://www.w3.org/2001/XMLSchema'>
           <soap:Header>
-            <RequestHeader xmlns='https://www.google.com/apis/ads/publisher/v201311'>
-              <networkCode xmlns='https://www.google.com/apis/ads/publisher/v201311'>{0}</networkCode>
+            <RequestHeader xmlns='https://www.google.com/apis/ads/publisher/v201605'>
+              <networkCode xmlns='https://www.google.com/apis/ads/publisher/v201605'>{0}</networkCode>
               <applicationName xmlns='https://www.google.com/apis/ads/publisher/v201505'>{1}</applicationName>
             </RequestHeader>
           </soap:Header>
           <soap:Body>
-            <getUsersByStatement xmlns='https://www.google.com/apis/ads/publisher/v201311'>
+            <getUsersByStatement xmlns='https://www.google.com/apis/ads/publisher/v201605'>
               <filterStatement>
                 <query>LIMIT 500 OFFSET 0</query>
               </filterStatement>
@@ -140,7 +136,7 @@ private static void GetUsers() {
         </soap:Envelope>",
         NETWORK_CODE, APPLICATION_NAME).Trim();
  
-  WebRequest webRequest = HttpWebRequest.Create("https://www.google.com/apis/ads/publisher/v201311/UserService");
+  WebRequest webRequest = HttpWebRequest.Create("https://www.google.com/apis/ads/publisher/v201605/UserService");
   webRequest.Method = "POST";
   webRequest.ContentType = "text/xml; charset=utf-8";
   webRequest.Headers.Add("SOAPAction", "");
@@ -160,14 +156,14 @@ private static void GetUsers() {
       xDoc.LoadXml(responseXml);
       XmlNamespaceManager xmlns = new XmlNamespaceManager(xDoc.NameTable);
       xmlns.AddNamespace("soap", "http://schemas.xmlsoap.org/soap/envelope/");
-      xmlns.AddNamespace("v201311", "https://www.google.com/apis/ads/publisher/v201311");
+      xmlns.AddNamespace("v201605", "https://www.google.com/apis/ads/publisher/v201605");
       XmlElement faultNode =
           (XmlElement) xDoc.SelectSingleNode("soap:Envelope/soap:Body/soap:Fault", xmlns);
       if (faultNode != null) {
         // Something went wrong with API call. Parse faultNode for more details.
       } else {
         XmlElement mutateResponseNode = (XmlElement) xDoc.SelectSingleNode(
-            "soap:Envelope/soap:Body/v201311:getUsersByStatementResponse", xmlns);
+            "soap:Envelope/soap:Body/v201605:getUsersByStatementResponse", xmlns);
         // Parse mutateResponseNode contents to get the campaign id.
       }
     }

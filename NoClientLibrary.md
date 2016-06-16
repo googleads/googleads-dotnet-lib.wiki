@@ -175,7 +175,7 @@ private static void GetUsers() {
 
 ## Using wsdl.exe
 
-This is the approach taken by most developers, given the amount of support that Microsoft .NET framework provides for making SOAP calls. However, Visual Studio doesn't generate a stub class that can readily be used by a C# program for AdWords, AdXBuyer and DFP APIs. You need to edit the auto-generated code by hand to make it work properly with your code. A detailed discussion of the required changes and workarounds is beyond the scope of this guide.
+This is the approach taken by most developers, given the amount of support that Microsoft .NET framework provides for making SOAP calls. However, Visual Studio doesn't generate a stub class that can readily be used by a C# program for AdWords and DFP APIs. You need to edit the auto-generated code by hand to make it work properly with your code. A detailed discussion of the required changes and workarounds is beyond the scope of this guide.
 
 ## Downloading AdWords API Reports
 

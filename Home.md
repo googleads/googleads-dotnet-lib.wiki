@@ -10,14 +10,15 @@ We have end-to-end ASP.NET applications for [AdWords API](https://github.com/goo
 
 # OAuth2
 
-All Ads APIs use OAuth2 as its authentication mechanism. We have multiple guides on this topic, and recommend reading them in the following order.
--  [How to create an OAuth2 client ID and secret](https://github.com/googleads/googleads-dotnet-lib/wiki/How-to-create-OAuth2-client-id-and-secret): Refer to the Google Developer Console walkthrough guide to create an OAuth2 client ID and secret.
--  If your application works only with one Google login account, then you can generate OAuth2 credentials for that account using [OAuth2 Token Generator](https://github.com/googleads/googleads-dotnet-lib/wiki/Using-OAuthTokenGenerator).
--  If your application does an end-to-end integration and accepts user credentials at runtime, then you'd need to know more about how OAuth2 works in the client library. Refer to our detailed [guide](https://github.com/googleads/googleads-dotnet-lib/wiki/Using-OAuth2) as well as demo applications to learn more details.
+All the Ads APIs use OAuth2 as authentication mechanism. Refer to one of the following wiki articles depending on your use case.
+
+- [API access on behalf of your clients (web-flow)](https://github.com/googleads/googleads-dotnet-lib/wiki/API-access-on-behalf-of-your-clients-(web-flow))
+- [API access using own credentials (installed-application-flow)](https://github.com/googleads/googleads-dotnet-lib/wiki/API-access-using-own-credentials-(installed-application-flow))
+- [API access using own credentials (server-to-server-flow)](https://github.com/googleads/googleads-dotnet-lib/wiki/API-access-using-own-credentials-(server-to-server-flow))
 
 # Configuring the client library
 
-Refer to our [App.config guide](https://github.com/googleads/googleads-dotnet-lib/wiki/Understanding-App.config) for details on how to configure the Ads client library. If you want to keep your configuration in a separate file, here are some [instructions](https://github.com/googleads/googleads-dotnet-lib/wiki/Understanding-App.config) on how to do so.
+Refer to our [App.config guide](https://github.com/googleads/googleads-dotnet-lib/wiki/Understanding-App.config) for details on how to configure the Ads client library. If you want to keep your configuration in a separate file, here are some [instructions](https://github.com/googleads/googleads-dotnet-lib/wiki/Specifying-separate-App.config-for-client-library) on how to do so.
 
 # Logging
 
@@ -27,7 +28,10 @@ Ads API libraries can log the details of the API calls you make to Google Ads se
 
 The client libraries have additional utilities to make your coding experience simpler. Here are the relevant guides.
 
--  ReportUtilities: https://github.com/googleads/googleads-dotnet-lib/wiki/Downloading-Reports
+- ReportUtilities: https://github.com/googleads/googleads-dotnet-lib/wiki/Downloading-Reports
+- Selectors: https://github.com/googleads/googleads-dotnet-lib/wiki/Working-with-Selectors
+- BatchJobUtilities: https://github.com/googleads/googleads-dotnet-lib/wiki/BatchJobUtilities
+- Product partitions: https://github.com/googleads/googleads-dotnet-lib/wiki/Working-with-Product-Partition-Trees
 
 # How to contribute
 
@@ -36,8 +40,3 @@ See [this guide](https://github.com/googleads/googleads-dotnet-lib/wiki/How-to-b
 # NoClientLibrary
 
 If you are interested in making API calls without using the client library, then you can refer to your [NoClientLibrary wiki](https://github.com/googleads/googleads-dotnet-lib/wiki/NoClientLibrary). There are specific sections on [getting an OAuth2 token](https://github.com/googleads/googleads-dotnet-lib/wiki/NoClientLibrary#getting-an-oauth2-token), making calls to [AdWords API services](https://github.com/googleads/googleads-dotnet-lib/wiki/NoClientLibrary#adwords-api-create-a-campaign) and [reports](https://github.com/googleads/googleads-dotnet-lib/wiki/NoClientLibrary#downloading-adwords-api-reports) and [DFP API services](https://github.com/googleads/googleads-dotnet-lib/wiki/NoClientLibrary#dfp-api-get-all-users).
-
-
-AdWords Utilities: Documentation about how to use existing AdWords helper classes
-OAuth2: Using OAuth2.0 in Ruby Client Library
-Contributing: How to contribute to the project

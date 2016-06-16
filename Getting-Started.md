@@ -14,28 +14,46 @@ The most important classes in the Ads API .NET library are the `AdsUser` classes
 
 All the `AdsUser` classes provide a default constructor that creates a user object using the settings specified in your application’s `App.config / Web.config`. Refer to [this wiki article](/googleads/googleads-dotnet-lib/wiki/Understanding-App.config) for details on various settings supported in the client library.
 
+## AdWords API
 ```C#
 // Create a new AdWordsUser with the App.config settings.
 AdWordsUser user = new AdWordsUser();
+```
+
+## DFP API
+```C#
+// Create a new DfpUser with the App.config settings.
+DfpUser user = new DfpUser();
 ```
 
 # Creating a service
 
 All the `AdsUser` classes provide a `GetService` method that can be used to create an Ads service. All Ads services are derived from the `AdsSoapClient` class.
 
+## AdWords API
 ```C#
 CampaignService campaignService = (CampaignService) user.GetService(
     AdWordsService.v201603.CampaignService);
 // Now make calls to CampaignService.
 ```
 
+## DFP API
+```C#
+CompanyService companyService = (CompanyService) user.GetService(
+    AdWordsService.v201605.CompanyService);
+// Now make calls to CompanyService.
+```
+
 We provide one `AdsService` class per supported API, that enumerates all the supported API versions and services. The `GetService` method accepts these enumeration objects as argument when creating the service.
 
-For example, `AdWordsService` enumerates all the supported versions and services for the AdWords API. To create an instance of `CampaignService` for version `v201603` of AdWords API, you need to call `AdWordsUser.GetService` method with `AdWordsService.v201603.CampaignService` as the argument, as shown earlier.
+For example, `AdWordsService` enumerates all the supported versions and services for the AdWords API. To create an instance of `CampaignService` for version `v201605` of AdWords API, you need to call `AdWordsUser.GetService` method with `AdWordsService.v201605.CampaignService` as the argument, as shown earlier.
 
 # Authenticating your API calls
 
-All the Ads APIs use OAuth2 as authentication mechanism. Refer to [this wiki article](//github.com/googleads/googleads-dotnet-lib/wiki/Using-OAuth2) for details on how to use OAuth2.
+All the Ads APIs use OAuth2 as authentication mechanism. Refer to one of the following wiki articles depending on your use case.
+- [API access on behalf of your clients (web-flow)](/googleads/googleads-dotnet-lib/wiki/API-access-on-behalf-of-your-clients-(web-flow))
+- [API access using own credentials (installed-application-flow)](/googleads/googleads-dotnet-lib/wiki/API-access-using-own-credentials-(installed-application-flow))
+- [API access using own credentials (server-to-server-flow)](/googleads/googleads-dotnet-lib/wiki/API-access-using-own-credentials-(server-to-server-flow))
 
 # Configuring the Ads user instance at runtime.
 
@@ -72,7 +90,7 @@ Note that any configuration change you make to an `AdsUser` object doesn’t aff
 ```C#
 AdWordsUser user = new AdWordsUser();
 CampaignService campaignService = (CampaignService) user.GetService(
-    AdWordsService.v201603.CampaignService);
+    AdWordsService.v201605.CampaignService);
 
 // Override a specific setting at runtime. This will not affect the campaignService
 // instance that was created earlier.
@@ -81,10 +99,10 @@ user.Config.clientCustomerId = "123-456-7890";
 
 // Create an AdGroupService instance with the updated configuration
 AdGroupService adGroupService = (AdGroupService) user.GetService(
-    AdWordsService.v201603.AdGroupService);
+    AdWordsService.v201605.AdGroupService);
 ```
 
-Refer to this wiki article for details on various settings supported by the client library.
+Refer to this [wiki article](/googleads/googleads-dotnet-lib/wiki/Understanding-App.config) for details on various settings supported by the client library.
 
 # Thread safety
 
@@ -118,7 +136,7 @@ public void addAdGroups(object data) {
 # Handling errors
 Not all API calls will succeed, the server can throw errors if your API calls will fail for some reason. It is important to capture API errors and handle them appropriately.
 
-AdWords, AdxBuyer and DFP APIs provide detailed error objects to help you figure out what went wrong. Here are some examples of error handling code:
+AdWords and DFP APIs provide detailed error objects to help you figure out what went wrong. Here are some examples of error handling code:
 
 ## AdWords, AdxBuyer APIs
 

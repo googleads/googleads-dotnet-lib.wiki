@@ -169,7 +169,7 @@ foreach (var record in report.Rows) {
 
 ## Using Predefined Report Row Classes 
  
-You can also use [pre-defined report row types](https://github.com/googleads/googleads-dotnet-lib/blob/master/src/AdWords/Util/v201702/PredefinedReportTypes.cs) available for all AdWords reports. If there are columns in the report row type that do not appear in your actual report data, those properties of the report row objects will hold the default values of their types.
+You can also use [pre-defined report row types](/googleads/googleads-dotnet-lib/blob/master/src/AdWords/Util/Reports/v201702/PredefinedReportTypes.cs) available for all AdWords reports. If there are columns in the report row type that do not appear in your actual report data, those properties of the report row objects will hold the default values of their types.
  
 For example, you can use the provided `KeywordsPerformanceReportRow` class to hold report data from the [Keywords Performance Report](https://developers.google.com/adwords/api/docs/appendix/reports/keywords-performance-report):
  

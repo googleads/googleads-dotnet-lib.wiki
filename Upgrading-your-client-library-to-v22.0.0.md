@@ -1,5 +1,3 @@
-# Upgrading your client library to v22.0.0
-
 In v22.0.0, the Ads API .NET library upgraded its SOAP backend from System.Web.Services to System.ServiceModel (WCF). System.Web.Services is not actively maintained in the .NET runtime, and isn’t part of the new .NET Core standards. Migrating to WCF makes it possible for us to provide new upgrades like .NET Core compatibility and support for asynchronous API calls using [Tasks](https://msdn.microsoft.com/en-us/library/system.threading.tasks.task(v=vs.110).aspx).
 
 While we’ve tried to keep the interfaces as similar as possible, minor changes to your application are required when upgrading to the new version of the client library.

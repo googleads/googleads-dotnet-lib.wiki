@@ -18,47 +18,41 @@ Settings specific to a supported API are stored under its own node:
 The Ads API .NET library uses System.Trace to log SOAP and request messages and print various deprecation and warning messages. You can configure this behavior by adding the following node in your `App.config`.
 
 ```XML
-  <system.web>
-    <webServices>
-      <soapExtensionTypes>
-        <add type="Google.Api.Ads.Common.Lib.SoapListenerExtension, Google.Ads.Common"
-             priority="1" group="0"/>
-      </soapExtensionTypes>
-    </webServices>
-  </system.web>
   <system.diagnostics>
     <sources>
       <source name="AdsClientLibs.DeprecationMessages"
-        switchName="AdsClientLibs.DeprecationMessages"
-        switchType="System.Diagnostics.SourceSwitch">
+              switchName="AdsClientLibs.DeprecationMessages"
+              switchType="System.Diagnostics.SourceSwitch">
         <listeners>
-          <add name="myListener"
-            type="System.Diagnostics.EventLogTraceListener"
-            initializeData="Application" />
+          <add name="myListener" type="System.Diagnostics.EventLogTraceListener"
+               initializeData="Application"/>
         </listeners>
       </source>
-      <source name="AdsClientLibs.SoapXmlLogs"
-        switchName="AdsClientLibs.SoapXmlLogs"
-        switchType="System.Diagnostics.SourceSwitch">
+      <source name="AdsClientLibs.DetailedRequestLogs"
+              switchName="AdsClientLibs.DetailedRequestLogs"
+              switchType="System.Diagnostics.SourceSwitch">
         <listeners>
-          <!-- Modify the initializeData attribute below to control the
-                path to the SOAP XML log file. -->
-          <add name="soapXmlLogListener"
-            type="System.Diagnostics.TextWriterTraceListener"
-            initializeData="C:\Logs\soap_xml.log" />
-          <remove name="Default" />
+          <add name="detailedRequestLogListener" type="System.Diagnostics.ConsoleTraceListener"
+               initializeData="true"/>
+          <!-- Use the following to log to file. Modify the initializeData
+               attribute to control the path to the detailed request log file.
+          <add name="detailedRequestLogListener" type="System.Diagnostics.TextWriterTraceListener"
+               initializeData="C:\Logs\detailed_logs.log"/>
+          -->
+          <remove name="Default"/>
         </listeners>
       </source>
-      <source name="AdsClientLibs.RequestInfoLogs"
-        switchName="AdsClientLibs.RequestInfoLogs"
-        switchType="System.Diagnostics.SourceSwitch">
+      <source name="AdsClientLibs.SummaryRequestLogs" switchName="AdsClientLibs.SummaryRequestLogs"
+              switchType="System.Diagnostics.SourceSwitch">
         <listeners>
-          <!-- Modify the initializeData attribute below to control the
-                path to the request info log file. -->
-          <add name="requestInfoLogListener"
-            type="System.Diagnostics.TextWriterTraceListener"
-            initializeData="C:\Logs\request_info.log" />
-          <remove name="Default" />
+          <add name="summaryRequestLogListener" type="System.Diagnostics.ConsoleTraceListener"
+               initializeData="true"/>
+          <!-- Use the following to log to file. Modify the initializeData
+               attribute to control the path to the summary request log file.
+          <add name="summaryRequestLogListener" type="System.Diagnostics.TextWriterTraceListener"
+               initializeData="C:\Logs\summary_logs.log"/>
+          -->
+          <remove name="Default"/>
         </listeners>
       </source>
     </sources>
@@ -69,59 +63,18 @@ The Ads API .NET library uses System.Trace to log SOAP and request messages and 
           http://msdn.microsoft.com/en-us/library/system.diagnostics.sourcelevels.aspx
           for all possible values this key can take. -->
       <add name="AdsClientLibs.DeprecationMessages" value="Warning"/>
-      <!-- Use this trace switch to control the SOAP XML logs written by Ads*
-          .NET libraries. The default level is set to Off. Logs are generated
-          at both the Error and Information levels. -->
-      <add name="AdsClientLibs.SoapXmlLogs" value="Off"/>
-      <!-- Use this trace switch to control the Request Info logs written by
+      <!-- Use this trace switch to control the detailed request logs written by Ads*
+          .NET libraries. The default level is set to Off. Logs are generated at
+          both the Error and Information levels. -->
+      <add name="AdsClientLibs.DetailedRequestLogs" value="Off"/>
+      <!-- Use this trace switch to control the summary request logs written by
           Ads* .NET libraries. The default level is set to Off. Logs are
           generated at both the Error and Information levels. -->
-      <add name="AdsClientLibs.RequestInfoLogs" value="Off"/>
+      <add name="AdsClientLibs.SummaryRequestLogs" value="Off"/>
     </switches>
-    <trace autoflush="true" />
+    <trace autoflush="true"/>
   </system.diagnostics>
 ```
-
-If you used the `LogPath`, `LogToFile` and `LogErrorsOnly` settings in the past, then you can achieve a similar configuration as follows:
-
-<table>
-  <tr>
-    <th>Setting</th>
-    <th>Value</th>
-    <th>Legacy Setting</th>
-    <th>Legacy Value</th>
-    <th>Result/Behavior</th>
-  </tr>
-  <tr>
-    <td>initializeData in soapXmlLogListener and requestInfoLogListener</td>
-    <td>filename</td>
-    <td>LogPath</td>
-    <td>filename</td>
-    <td>Specifies the file to which logs will be written</td>
-  </tr>
-  <tr>
-    <td>AdsClientLibs.SoapXmlLogs trace switch</td>
-    <td>Off</td>
-    <td>LogToFile</td>
-    <td>false</td>
-    <td>Turn off logging</td>
-  </tr>
-  <tr>
-    <td>AdsClientLibs.SoapXmlLogs trace switch</td>
-    <td>Info</td>
-    <td>LogErrorsOnly</td>
-    <td>false</td>
-    <td>Log all requests</td>
-  </tr>
-  <tr>
-    <td>AdsClientLibs.SoapXmlLogs trace switch</td>
-    <td>Error</td>
-    <td>LogErrorsOnly</td>
-    <td>true</td>
-    <td>Log only failed requests</td>
-  </tr>
-</table>
-
 # General library behavior
 
 These settings are common to client libraries, and not tied to an API version.

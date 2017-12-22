@@ -43,7 +43,7 @@ All service classes extend `ClientBase<TChannel>`, which implements `IDisposable
     // Get the CampaignService.
     CampaignService campaignService =
          (CampaignService)user.GetService(AdWordsService.v201708.CampaignService);
-    campaignService.Endpoint.Behaviors.Add(myCustomBehavior);
+    campaignService.Endpoint.EndpointBehaviors.Add(myCustomBehavior);
 
 ### AdWords ApiCallEntry no longer holds a reference to the service that made the API call.
 

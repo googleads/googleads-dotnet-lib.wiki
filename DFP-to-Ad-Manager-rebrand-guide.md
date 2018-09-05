@@ -85,7 +85,7 @@ The following classes were renamed:
   <tr>
    <td><code>DfpUser </code>
    </td>
-   <td><code>AdMangerUser</code>
+   <td><code>AdManagerUser</code>
    </td>
   </tr>
   <tr>

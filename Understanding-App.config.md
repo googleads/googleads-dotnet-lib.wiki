@@ -10,8 +10,8 @@ config.DeveloperToken = "xxx";
 
 Settings specific to a supported API are stored under its own node:
 
-- Settings for AdWords API and AdxBuyer APIs are stored under the `AdWordsApi` node
-- Settings for DFP API is stored under the `DfpApi` node
+- Settings for AdWords API is stored under the `AdWordsApi` node
+- Settings for Google Ad Manager API is stored under the `AdManagerApi` node
 
 # Logging
 
@@ -136,8 +136,8 @@ The following settings are specific to [ReportUtilities](/googleads/googleads-do
 
 The following settings are specific to Google Ad Manager API
 
-- **ApplicationName**: Set this to your DFP API application name.
-- **NetworkCode**: Set your DFP API network code here.
+- **ApplicationName**: Set this to your Google Ad Manager API application name.
+- **NetworkCode**: Set your Google Ad Manager API network code here.
 
 # Miscellaneous settings
 

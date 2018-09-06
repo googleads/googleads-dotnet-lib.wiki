@@ -6,7 +6,7 @@ You can download AdWords API report using the [ReportUtilities](/googleads/googl
 
 ```C#
 ReportUtilities utilities = new ReportUtilities(user,
-    "v201605", definition);
+    "v201806", definition);
 using (ReportResponse reportResponse = utilities.GetResponse()) {
   byte[] reportBytes = reportResponse.Download();
   string reportText = Encoding.UTF8.GetString(reportBytes);
@@ -17,7 +17,7 @@ If you were downloading in gzip format, this would look like:
 
 ```C#
 ReportUtilities utilities = new ReportUtilities(user,
-    "v201605", definition);
+    "v201806", definition);
 using (ReportResponse reportResponse = utilities.GetResponse()) {
   byte[] reportBytes = reportResponse.Download();
   string deflatedReportText = Encoding.UTF8.GetString(
@@ -28,7 +28,7 @@ using (ReportResponse reportResponse = utilities.GetResponse()) {
 
 ```C#
 ReportUtilities utilities = new ReportUtilities(user,
-    "v201605", definition);
+    "v201806", definition);
 using (ReportResponse reportResponse = utilities.GetResponse()) {
   reportResponse.Save(filePath);
 }
@@ -38,7 +38,7 @@ using (ReportResponse reportResponse = utilities.GetResponse()) {
 
 ```C#
 ReportUtilities utilities = new ReportUtilities(user,
-    "v201605", definition);
+    "v201806", definition);
 using (ReportResponse response = utilities.GetResponse()) {
   using (StreamReader reader = new StreamReader(response.Stream)) {
     // Process your report here.
@@ -49,7 +49,7 @@ using (ReportResponse response = utilities.GetResponse()) {
 ## Downloading report asynchronously
 ```C#
 ReportUtilities utilities = new ReportUtilities(user,
-    "v201605", definition);
+    "v201806", definition);
 ReportResponse reportResponse = utilities.GetResponse();
 reportResponse.OnSuccess += delegate() {
   // Process the file.
@@ -119,20 +119,20 @@ using Google.Api.Ads.AdWords.Util.Reports;
  
 public class CriteriaReportRow {
  
-    [ReportColumn("keywordID")]
-    public long KeywordID { get; set; }
+  [ReportColumn("keywordID")]
+  public long KeywordID { get; set; }
  
-    [ReportColumn("impressions")]
-    public long Impressions { get; set; }
+  [ReportColumn("impressions")]
+  public long Impressions { get; set; }
  
-    [ReportColumn("network")]
-    public string NetworkType { get; set; }
+  [ReportColumn("network")]
+  public string NetworkType { get; set; }
  
-    override public string ToString() {
-      return "Id: " + KeywordID + " Impressions: "
-        + Impressions + " NetworkType: " + NetworkType;
-    }
+  override public string ToString() {
+    return "Id: " + KeywordID + " Impressions: "
+      + Impressions + " NetworkType: " + NetworkType;
   }
+}
 ```
 
 Properties with public get and set are required to be annotated with `ReportColumn`. The parser uses this to match properties in your class  with columns specified in the XML report data. The string provided to the `ReportColumn` constructor is the name of the column in the XML. If no name is provided, then the name of the property is used.
@@ -169,7 +169,7 @@ foreach (var record in report.Rows) {
 
 ## Using Predefined Report Row Classes 
  
-You can also use [pre-defined report row types](/googleads/googleads-dotnet-lib/blob/master/src/AdWords/Util/Reports/v201702/PredefinedReportTypes.cs) available for all AdWords reports. If there are columns in the report row type that do not appear in your actual report data, those properties of the report row objects will hold the default values of their types.
+You can also use [pre-defined report row types](/googleads/googleads-dotnet-lib/blob/master/src/AdWords/Util/Reports/v201806/PredefinedReportTypes.cs) available for all Google Ads reports. If there are columns in the report row type that do not appear in your actual report data, those properties of the report row objects will hold the default values of their types.
  
 For example, you can use the provided `KeywordsPerformanceReportRow` class to hold report data from the [Keywords Performance Report](https://developers.google.com/adwords/api/docs/appendix/reports/keywords-performance-report):
  

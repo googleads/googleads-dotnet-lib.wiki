@@ -75,11 +75,12 @@ The Ads API .NET library uses System.Trace to log SOAP and request messages and 
     <trace autoflush="true"/>
   </system.diagnostics>
 ```
+**Note**: Logging configuration through App.config is not supported for .NET Core. [See alternative](/googleads/googleads-dotnet-lib/wiki/Cross-Platform-Development#logging-cannot-be-configured-through-appconfig-or-webconfig).
+
 # General library behavior
 
 These settings are common to client libraries, and not tied to an API version.
 
-- **RetryCount**: Use this key to automatically retry a call that failed due to a recoverable error like expired credentials or a transient error like RateExceededError.
 - **Timeout**: Use this key to set service timeout in milliseconds. Set this to -1 if you never want the service to timeout. See http://msdn.microsoft.com/en-us/library/system.net.httpwebrequest.timeout.aspx for details.
 - **ProxyServer**: Set this to the HTTP proxy server URL if you are using a proxy to connect to the internet.
 - **ProxyUser**: Set this to the username you require to authenticate against the proxy server. Leave this empty if a username is not required.
@@ -131,9 +132,9 @@ The following settings are specific to [ReportUtilities](/googleads/googleads-do
  - **IncludeZeroImpressions**: Set this flag to include zero impression rows when downloading a report. If this setting is commented out, then the server behaves as explained in         https://developers.google.com/adwords/api/docs/guides/zero-impression-reports#default_behavior.
  - **UseRawEnumValues**: Set this flag to return enum values as actual enum values instead of display values when downloading a report. If this setting is commented out, then the server behaves as explained in https://developers.google.com/adwords/api/docs/guides/reporting#request-headers.
 
-# DFP API configuration
+# Google Ad Manager API configuration
 
-The following settings are specific to DFP API.
+The following settings are specific to Google Ad Manager API
 
 - **ApplicationName**: Set this to your DFP API application name.
 - **NetworkCode**: Set your DFP API network code here.

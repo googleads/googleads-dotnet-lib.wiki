@@ -1,6 +1,6 @@
 # Overview
 
-We recommend using the Ads API .NET library to make calls to the [AdWords API](https://developers.google.com/adwords/api/) and [Google's DoubleClick for Publishers API](https://developers.google.com/doubleclick-publishers/) with .NET languages (C#, VB.NET, etc.). But in case you don't want to use the client library, but rather want to write your own custom solution, this document explains how you can get that done. All the code samples are written in C#, but can be easily translated to VB.NET or Managed C++.
+We recommend using the Ads API .NET library to make calls to the [AdWords API](https://developers.google.com/adwords/api/) and [Google Ad Manager API](https://developers.google.com/ad-manaager/) with .NET languages (C#, VB.NET, etc.). But in case you don't want to use the client library, but rather want to write your own custom solution, this document explains how you can get that done. All the code samples are written in C#, but can be easily translated to VB.NET or Managed C++.
 
 # Getting an OAuth2 token
 
@@ -18,7 +18,7 @@ The OAuth2 scopes for various Ads APIs are as follows:
     <td>https://www.googleapis.com/auth/adwords</td>
   </tr>
   <tr>
-    <td>Google's DoubleClick for Publishers API</td>
+    <td>Google Ad Manager API</td>
     <td>https://www.googleapis.com/auth/dfp</td>
   </tr>
 </table>
@@ -107,7 +107,7 @@ private static void GetAllCampaigns() {
 }
 ```
 
-## DFP API: Get all users
+## Google Ad Manager API: Get all users
 
 ```C#
 private static void GetUsers() {
@@ -175,7 +175,7 @@ private static void GetUsers() {
 
 ## Using wsdl.exe or xsd.exe
 
-This is the approach taken by most developers, given the amount of support that Microsoft .NET framework provides for making SOAP calls. However, Visual Studio doesn't generate a stub class that can readily be used by a C# program for AdWords and DFP APIs. You need to edit the auto-generated code by hand to make it work properly with your code. A detailed discussion of the required changes and workarounds is beyond the scope of this guide.
+This is the approach taken by most developers, given the amount of support that Microsoft .NET framework provides for making SOAP calls. However, Visual Studio doesn't generate a stub class that can readily be used by a C# program for AdWords and Google Ad Manager APIs. You need to edit the auto-generated code by hand to make it work properly with your code. A detailed discussion of the required changes and workarounds is beyond the scope of this guide.
 
 ## Downloading AdWords API Reports
 

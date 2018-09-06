@@ -136,7 +136,7 @@ private static void GetUsers() {
         </soap:Envelope>",
         NETWORK_CODE, APPLICATION_NAME).Trim();
  
-  WebRequest webRequest = HttpWebRequest.Create("https://www.google.com/apis/ads/publisher/v201808/UserService");
+  WebRequest webRequest = HttpWebRequest.Create("https://ads.google.com/apis/ads/publisher/v201808/UserService");
   webRequest.Method = "POST";
   webRequest.ContentType = "text/xml; charset=utf-8";
   webRequest.Headers.Add("SOAPAction", "");

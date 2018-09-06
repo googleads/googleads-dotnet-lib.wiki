@@ -40,14 +40,14 @@ private static void GetAllCampaigns() {
                        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
                        xmlns:xsd="http://www.w3.org/2001/XMLSchema">
 	  <soap:Header>
-	    <RequestHeader xmlns="https://adwords.google.com/api/adwords/cm/v201605">
-	      <developerToken xmlns="https://adwords.google.com/api/adwords/cm/v201605">{0}</developerToken>
-	      <clientCustomerId xmlns="https://adwords.google.com/api/adwords/cm/v201605">{1}</clientCustomerId>
-              <userAgent xmlns="https://adwords.google.com/api/adwords/cm/v201605">{2}</userAgent>
+	    <RequestHeader xmlns="https://adwords.google.com/api/adwords/cm/v201806">
+	      <developerToken xmlns="https://adwords.google.com/api/adwords/cm/v201806">{0}</developerToken>
+	      <clientCustomerId xmlns="https://adwords.google.com/api/adwords/cm/v201806">{1}</clientCustomerId>
+              <userAgent xmlns="https://adwords.google.com/api/adwords/cm/v201806">{2}</userAgent>
 	    </RequestHeader>
 	  </soap:Header>
           <soap:Body>
-            <get xmlns="https://adwords.google.com/api/adwords/cm/v201605">
+            <get xmlns="https://adwords.google.com/api/adwords/cm/v201806">
               <serviceSelector>
                 <fields>Id</fields>
                 <fields>Name</fields>
@@ -65,7 +65,7 @@ private static void GetAllCampaigns() {
       "INSERT_USERAGENT_HERE").Trim();
  
    WebRequest webRequest = HttpWebRequest.Create(
-      "https://adwords.google.com/api/adwords/cm/v201605/CampaignService");
+      "https://adwords.google.com/api/adwords/cm/v201806/CampaignService");
   webRequest.Method = "POST";
   webRequest.ContentType = "text/xml; charset=utf-8";
   webRequest.Headers.Add("SOAPAction", "");
@@ -89,7 +89,7 @@ private static void GetAllCampaigns() {
       xDoc.LoadXml(responseXml);
       XmlNamespaceManager xmlns = new XmlNamespaceManager(xDoc.NameTable);
       xmlns.AddNamespace("soap", "http://schemas.xmlsoap.org/soap/envelope/");
-      xmlns.AddNamespace("v201605", "https://adwords.google.com/api/adwords/cm/v201605");
+      xmlns.AddNamespace("v201806", "https://adwords.google.com/api/adwords/cm/v201806");
       XmlElement faultNode =
           (XmlElement) xDoc.SelectSingleNode("soap:Envelope/soap:Body/soap:Fault",
                xmlns);
@@ -121,13 +121,13 @@ private static void GetUsers() {
             xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance'
             xmlns:xsd='http://www.w3.org/2001/XMLSchema'>
           <soap:Header>
-            <RequestHeader xmlns='https://www.google.com/apis/ads/publisher/v201605'>
-              <networkCode xmlns='https://www.google.com/apis/ads/publisher/v201605'>{0}</networkCode>
-              <applicationName xmlns='https://www.google.com/apis/ads/publisher/v201505'>{1}</applicationName>
+            <RequestHeader xmlns='https://www.google.com/apis/ads/publisher/v201808'>
+              <networkCode xmlns='https://www.google.com/apis/ads/publisher/v201808'>{0}</networkCode>
+              <applicationName xmlns='https://www.google.com/apis/ads/publisher/v201808'>{1}</applicationName>
             </RequestHeader>
           </soap:Header>
           <soap:Body>
-            <getUsersByStatement xmlns='https://www.google.com/apis/ads/publisher/v201605'>
+            <getUsersByStatement xmlns='https://www.google.com/apis/ads/publisher/v201808'>
               <filterStatement>
                 <query>LIMIT 500 OFFSET 0</query>
               </filterStatement>
@@ -136,7 +136,7 @@ private static void GetUsers() {
         </soap:Envelope>",
         NETWORK_CODE, APPLICATION_NAME).Trim();
  
-  WebRequest webRequest = HttpWebRequest.Create("https://www.google.com/apis/ads/publisher/v201605/UserService");
+  WebRequest webRequest = HttpWebRequest.Create("https://www.google.com/apis/ads/publisher/v201808/UserService");
   webRequest.Method = "POST";
   webRequest.ContentType = "text/xml; charset=utf-8";
   webRequest.Headers.Add("SOAPAction", "");
@@ -156,7 +156,7 @@ private static void GetUsers() {
       xDoc.LoadXml(responseXml);
       XmlNamespaceManager xmlns = new XmlNamespaceManager(xDoc.NameTable);
       xmlns.AddNamespace("soap", "http://schemas.xmlsoap.org/soap/envelope/");
-      xmlns.AddNamespace("v201605", "https://www.google.com/apis/ads/publisher/v201605");
+      xmlns.AddNamespace("v201808", "https://www.google.com/apis/ads/publisher/v201808");
       XmlElement faultNode =
           (XmlElement) xDoc.SelectSingleNode("soap:Envelope/soap:Body/soap:Fault", xmlns);
       if (faultNode != null) {
@@ -173,13 +173,13 @@ private static void GetUsers() {
 }
 ```
 
-## Using wsdl.exe
+## Using wsdl.exe or xsd.exe
 
 This is the approach taken by most developers, given the amount of support that Microsoft .NET framework provides for making SOAP calls. However, Visual Studio doesn't generate a stub class that can readily be used by a C# program for AdWords and DFP APIs. You need to edit the auto-generated code by hand to make it work properly with your code. A detailed discussion of the required changes and workarounds is beyond the scope of this guide.
 
 ## Downloading AdWords API Reports
 
-To download reports from AdWords API servers, you should send a `POST` request to `https://adwords.google.com//api/adwords/reportdownload/{version}` with an authorization header that contains a valid OAuth2 access token, a `developerToken` header that contains your approved developer token, and a `clientCustomerId` header that contains the customerId of the client for which this report definition was generated. Also, the POST body should contain the report definition xml as `rdxml=url_encoded_report_definition_xml`. The code snippet is given below.
+To download reports from Google Ads servers, you should send a `POST` request to `https://adwords.google.com/api/adwords/reportdownload/{version}` with an authorization header that contains a valid OAuth2 access token, a `developerToken` header that contains your approved developer token, and a `clientCustomerId` header that contains the customerId of the client for which this report definition was generated. Also, the POST body should contain the report definition xml as `rdxml=url_encoded_report_definition_xml`. The code snippet is given below.
 
 ```C#
 public bool DownloadReportDefinition(string reportDefinitionXml,

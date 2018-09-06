@@ -61,7 +61,7 @@ not needed.
 
 #### Step 3: Prepare the job for upload
 
-When creating a new <code>BatchJob,</code> AdWords creates a job with a signed temporary URL. You need to exchange this
+When creating a new <code>BatchJob,</code> Google Ads servers create a job with a signed temporary URL. You need to exchange this
 URL for a resumable upload URL as follows:
 
 

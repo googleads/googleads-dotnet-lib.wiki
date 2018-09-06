@@ -60,14 +60,25 @@ To enable the most verbose logging (`Information`), you would make the following
 <add name="AdsClientLibs.SoapXmlLogs" value="Information"/>
 <add name="AdsClientLibs.RequestInfoLogs" value="Information"/>
 ```
-
 See [this wiki article](understanding-app.config) for more details on `App.config`.
+
+You can also configure logging at runtime as follows:
+
+```csharp
+TraceUtilities.Configure(TraceUtilities.DETAILED_REQUEST_LOGS_SOURCE,
+    "C:\\Logs\\simply_detailed_logs.log", SourceLevels.All);
+
+TraceUtilities.Configure(TraceUtilities.SUMMARY_REQUEST_LOGS_SOURCE,
+    "C:\\Logs\\simply_summary_logs.log", SourceLevels.All);
+```
 
 # Option 2: Use Fiddler
 
 You can use [Fiddler](http://www.fiddler2.com/fiddler2/), an HTTP(s) proxy to capture traffic from the Ads API .NET client library. Once you launch Fiddler, it will start acting as an HTTP(s) proxy server, running on localhost:8888. To capture HTTPS traffic, you need to turn on HTTPS decryption. This can be done by following the instructions on http://www.fiddler2.com/Fiddler/help/OptionsUI.asp.
 
 Now, set the `ProxyServer` configuration setting in your application’s `App.config / Web.config` to http://localhost:8888 and run your application.
+
+**Note**: Proxy settings don't work on .NET Core 2.0. See https://github.com/googleads/googleads-dotnet-lib/issues/133
 
 # Option 3: Use System.Net tracing
 Options 1 and 2 are good for most situations, but if you absolutely need the raw logs for the HTTP(S) calls you make, then you can use `System.Net` tracing options. You need to add the following lines to your `App.config` to achieve this:

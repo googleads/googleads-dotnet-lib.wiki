@@ -57,9 +57,9 @@ reportResponse.OnSuccess += delegate() {
 reportResponse.SaveAsync(filePath);
 ```
 
-# DFP API: Downloading reports
+# Google Ad Manager API: Downloading reports
 
-You can download DFP API report using the [ReportUtilities](/googleads/googleads-dotnet-lib/blob/master/src/Dfp/Util/) class. The typical usage is shown below:
+You can download Google Ad Manager API report using the [ReportUtilities](/googleads/googleads-dotnet-lib/blob/master/src/AdManager/Util/) class. The typical usage is shown below:
 
 ## Run the report and set the download options
 ```C#

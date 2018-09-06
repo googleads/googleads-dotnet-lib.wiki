@@ -5,7 +5,7 @@ This guide will walk you through how to setup OAuth2 for API access on behalf of
 Follow the steps for the product you're using to generate a **client ID and secret**, then come back to this page.
 
 * [AdWords](https://developers.google.com/adwords/api/docs/guides/authentication#webapp)
-* [DFP](https://developers.google.com/doubleclick-publishers/docs/authentication#webapp)
+* [Google Ad Manager](https://developers.google.com/ad-manager/docs/authentication#webapp)
 
 ### Step 2 - Setting up the client library
 
@@ -42,4 +42,4 @@ If you manage multiple unrelated accounts, then you need to build OAuth2 sign-in
 You can refer to the ASP.NET sample application for the product you're using for a full end-to-end example:
 
 * [AdWords](https://github.com/googleads/googleads-dotnet-lib/tree/master/examples/AdWords/CSharp/OAuth)
-* [DFP](https://github.com/googleads/googleads-dotnet-lib/tree/master/examples/Dfp/CSharp/OAuth)
+* [Google Ad Manager](https://github.com/googleads/googleads-dotnet-lib/tree/master/examples/AdManager/CSharp/OAuth)

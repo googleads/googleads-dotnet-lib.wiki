@@ -6,7 +6,7 @@ This guide gives a brief overview of how to get started with the Ads API client 
 
 The most important classes in the Ads API .NET library are the `AdsUser` classes. `AdsUser` classes typically encapsulate a single account in the corresponding Ads system. For example,
 - `AdWordsUser` class encapsulates an AdWords account.
-- `DfpUser` class encapsulates a single DoubleClick for Publishers (DFP) account.
+- `AdManagerUser` class encapsulates a single Google Ad Manager account.
 
 `AdsUser` allows you to create a pre-configured service class that can be used for making API calls. 
 
@@ -45,7 +45,7 @@ All the Ads APIs use OAuth2 as authentication mechanism. Refer to one of the fol
 `AdsUser` objects are configured using `AppConfig` instances. There’s one `AppConfig` type per type of `AdsUser`:
 
 - `AdWordsAppConfig` configures an `AdWordsUser` instance
-- `DfpAppConfig` configures a `DfpUser` instance
+- `AdManagerAppConfig` configures a `AdManagerUser` instance
 
 You can use the `Config` property of the `AdsUser` object to configure that user at runtime. E.g.:
 
@@ -121,7 +121,7 @@ public void addAdGroups(object data) {
 # Handling errors
 Not all API calls will succeed, the server can throw errors if your API calls will fail for some reason. It is important to capture API errors and handle them appropriately.
 
-AdWords and DFP APIs provide detailed error objects to help you figure out what went wrong. Here are some examples of error handling code:
+AdWords and Google Ad Manager APIs provide detailed error objects to help you figure out what went wrong. Here are some examples of error handling code:
 
 ## AdWords API
 
@@ -154,12 +154,12 @@ try {
 }
 ```
 
-## DFP API
+## Google Ad Manager API
 
 ```C#
 try {
   Network network = networkService.getCurrentNetwork();
-} catch (DfpApiException e) {
+} catch (AdManagerApiException e) {
   ApiException innerException = e.ApiException as ApiException;
   if (innerException == null) {
     // Failed to get ApiError. Refer to innerException properties for

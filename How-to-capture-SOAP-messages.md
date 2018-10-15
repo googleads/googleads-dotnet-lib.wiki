@@ -7,44 +7,62 @@ When debugging Ads API calls, one important resource is the SOAP messages you se
 The Ads API .NET client library logs SOAP requests through `System.Trace`. You can control the settings through your application’s `App.config / Web.config` files. An example default config file is shown below:
 
 ``` XML
-<system.diagnostics>
-  <sources>
-    <source name="AdsClientLibs.SoapXmlLogs"
-      switchName="AdsClientLibs.SoapXmlLogs"
-      switchType="System.Diagnostics.SourceSwitch">
-      <listeners>
-        <!-- Modify the initializeData attribute below to control the
-              path to the SOAP XML log file. -->
-        <add name="soapXmlLogListener"
-          type="System.Diagnostics.TextWriterTraceListener"
-          initializeData="C:\Logs\soap_xml.log" />
-        <remove name="Default" />
-      </listeners>
-    </source>
-    <source name="AdsClientLibs.RequestInfoLogs"
-      switchName="AdsClientLibs.RequestInfoLogs"
-      switchType="System.Diagnostics.SourceSwitch">
-      <listeners>
-        <!-- Modify the initializeData attribute below to control the
-              path to the request info log file. -->
-        <add name="requestInfoLogListener"
-          type="System.Diagnostics.TextWriterTraceListener"
-          initializeData="C:\Logs\request_info.log" />
-        <remove name="Default" />
-      </listeners>
-    </source>
-  </sources>
-  <switches>
-    <!-- Use this trace switch to control the SOAP XML logs written by Ads*
-        .NET libraries. The default level is set to Off. Logs are generated at
-        both the Error and Information levels. -->
-    <add name="AdsClientLibs.SoapXmlLogs" value="Off"/>
-    <!-- Use this trace switch to control the Request Info logs written by
-        Ads* .NET libraries. The default level is set to Off. Logs are
-        generated at both the Error and Information levels. -->
-    <add name="AdsClientLibs.RequestInfoLogs" value="Off"/>
-  </switches>
-</system.diagnostics>
+  <system.diagnostics>
+    <sources>
+      <source name="AdsClientLibs.DeprecationMessages"
+              switchName="AdsClientLibs.DeprecationMessages"
+              switchType="System.Diagnostics.SourceSwitch">
+        <listeners>
+          <add name="myListener" type="System.Diagnostics.EventLogTraceListener"
+               initializeData="Application"/>
+        </listeners>
+      </source>
+      <source name="AdsClientLibs.DetailedRequestLogs"
+              switchName="AdsClientLibs.DetailedRequestLogs"
+              switchType="System.Diagnostics.SourceSwitch">
+        <listeners>
+          <add name="detailedRequestLogListener" type="System.Diagnostics.ConsoleTraceListener"
+               initializeData="true"/>
+          <!-- Use the following to log to file. Modify the initializeData
+               attribute to control the path to the detailed request log file.
+          <add name="detailedRequestLogListener" type="System.Diagnostics.TextWriterTraceListener"
+               initializeData="C:\Logs\AdManager\detailed_logs.log"/>
+          -->
+          <remove name="Default"/>
+        </listeners>
+      </source>
+      <source name="AdsClientLibs.SummaryRequestLogs" switchName="AdsClientLibs.SummaryRequestLogs"
+              switchType="System.Diagnostics.SourceSwitch">
+        <listeners>
+          <add name="summaryRequestLogListener" type="System.Diagnostics.ConsoleTraceListener"
+               initializeData="true"/>
+          <!-- Use the following to log to file. Modify the initializeData
+               attribute to control the path to the summary request log file.
+          <add name="summaryRequestLogListener" type="System.Diagnostics.TextWriterTraceListener"
+               initializeData="C:\Logs\AdManager\summary_logs.log"/>
+          -->
+          <remove name="Default"/>
+        </listeners>
+      </source>
+    </sources>
+    <switches>
+      <!-- Use this trace switch to control the deprecation trace messages
+          written by Ads* .NET libraries. The default is level is set to
+          Warning. To disable all messages, set this value to Off. See
+          http://msdn.microsoft.com/en-us/library/system.diagnostics.sourcelevels.aspx
+          for all possible values this key can take. -->
+      <add name="AdsClientLibs.DeprecationMessages" value="Warning" />
+      <!-- Use this trace switch to control the detailed request logs written by Ads*
+          .NET libraries. The default level is set to Off. Logs are generated at
+          both the Error and Information levels. -->
+      <add name="AdsClientLibs.DetailedRequestLogs" value="Off" />
+      <!-- Use this trace switch to control the summary request logs written by
+          Ads* .NET libraries. The default level is set to Off. Logs are
+          generated at both the Error and Information levels. -->
+      <add name="AdsClientLibs.SummaryRequestLogs" value="Off" />
+    </switches>
+    <trace autoflush="true" />
+  </system.diagnostics>
 ```
 Logging can be enabled or disabled by editing the value attribute of the `AdsClientLibs.SoapXmlLogs` and `AdsClientLibs.RequestInfoLogs` trace switches. See [this MSDN article](http://msdn.microsoft.com/en-us/library/system.diagnostics.sourcelevels.aspx) for a list of all possible switch values, but note that only a subset of these values are used by this library:
 
@@ -57,8 +75,8 @@ Value | Impact on logging
 To enable the most verbose logging (`Information`), you would make the following changes:
 
 ``` XML
-<add name="AdsClientLibs.SoapXmlLogs" value="Information"/>
-<add name="AdsClientLibs.RequestInfoLogs" value="Information"/>
+<add name="AdsClientLibs.DetailedRequestLogs" value="Information"/>
+<add name="AdsClientLibs.SummaryRequestLogs" value="Information"/>
 ```
 See [this wiki article](understanding-app.config) for more details on `App.config`.
 

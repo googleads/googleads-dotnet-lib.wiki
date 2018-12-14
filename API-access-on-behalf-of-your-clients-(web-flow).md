@@ -7,6 +7,12 @@ Follow the steps for the product you're using to generate a **client ID and secr
 * [AdWords](https://developers.google.com/adwords/api/docs/guides/authentication#webapp)
 * [Google Ad Manager](https://developers.google.com/ad-manager/docs/authentication#webapp)
 
+:star: **IMPORTANT:** The example below requires that you register the following as one of the
+**Authorized redirect URIs** in your project:
+
+    http://localhost/authorize
+    http://127.0.0.1/authorize
+
 ### Step 2 - Setting up the client library
 
 ##### Adding OAuth2 support for your application (single login)

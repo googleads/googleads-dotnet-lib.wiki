@@ -105,7 +105,7 @@ reportResponse.SaveAsync(filePath);
 
 For each row of a report, you can obtain strongly-typed objects as an XML stream using the [AwReport](/googleads/googleads-dotnet-lib/blob/master/src/AdWords/Util/Reports/Parser/AwReport.cs) and [AwXmlTextReader](/googleads/googleads-dotnet-lib/blob/master/src/AdWords/Util/Reports/Parser/AwXmlTextReader.cs) classes. 
 
-Note: You need to set the `UseRawEnumValues` header when using this option. See [an example](/googleads/googleads-dotnet-lib/blob/master/examples/AdWords/CSharp/v201809/Reporting/StreamReportToPredefinedReportRowType.cs#L73).
+**Note**: You need to set the `UseRawEnumValues` header when using this option. See [an example](/googleads/googleads-dotnet-lib/blob/master/examples/AdWords/CSharp/v201809/Reporting/StreamReportToPredefinedReportRowType.cs#L73).
 
 ## Using Your Own Schema Classes
 

@@ -6,7 +6,7 @@ You can download AdWords API report using the [ReportUtilities](/googleads/googl
 
 ```C#
 ReportUtilities utilities = new ReportUtilities(user,
-    "v201806", definition);
+    "v201809", definition);
 using (ReportResponse reportResponse = utilities.GetResponse()) {
   byte[] reportBytes = reportResponse.Download();
   string reportText = Encoding.UTF8.GetString(reportBytes);
@@ -17,7 +17,7 @@ If you were downloading in gzip format, this would look like:
 
 ```C#
 ReportUtilities utilities = new ReportUtilities(user,
-    "v201806", definition);
+    "v201809", definition);
 using (ReportResponse reportResponse = utilities.GetResponse()) {
   byte[] reportBytes = reportResponse.Download();
   string deflatedReportText = Encoding.UTF8.GetString(
@@ -28,7 +28,7 @@ using (ReportResponse reportResponse = utilities.GetResponse()) {
 
 ```C#
 ReportUtilities utilities = new ReportUtilities(user,
-    "v201806", definition);
+    "v201809", definition);
 using (ReportResponse reportResponse = utilities.GetResponse()) {
   reportResponse.Save(filePath);
 }
@@ -38,7 +38,7 @@ using (ReportResponse reportResponse = utilities.GetResponse()) {
 
 ```C#
 ReportUtilities utilities = new ReportUtilities(user,
-    "v201806", definition);
+    "v201809", definition);
 using (ReportResponse response = utilities.GetResponse()) {
   using (StreamReader reader = new StreamReader(response.Stream)) {
     // Process your report here.
@@ -49,7 +49,7 @@ using (ReportResponse response = utilities.GetResponse()) {
 ## Downloading report asynchronously
 ```C#
 ReportUtilities utilities = new ReportUtilities(user,
-    "v201806", definition);
+    "v201809", definition);
 ReportResponse reportResponse = utilities.GetResponse();
 reportResponse.OnSuccess += delegate() {
   // Process the file.
@@ -105,6 +105,7 @@ reportResponse.SaveAsync(filePath);
 
 For each row of a report, you can obtain strongly-typed objects as an XML stream using the [AwReport](/googleads/googleads-dotnet-lib/blob/master/src/AdWords/Util/Reports/Parser/AwReport.cs) and [AwXmlTextReader](/googleads/googleads-dotnet-lib/blob/master/src/AdWords/Util/Reports/Parser/AwXmlTextReader.cs) classes. 
 
+Note: You need to set the `UseRawEnumValues` header when using this option. See [an example](/googleads/googleads-dotnet-lib/blob/master/examples/AdWords/CSharp/v201809/Reporting/StreamReportToPredefinedReportRowType.cs#L73).
 
 ## Using Your Own Schema Classes
 
@@ -169,7 +170,7 @@ foreach (var record in report.Rows) {
 
 ## Using Predefined Report Row Classes 
  
-You can also use [pre-defined report row types](/googleads/googleads-dotnet-lib/blob/master/src/AdWords/Util/Reports/v201806/PredefinedReportTypes.cs) available for all Google Ads reports. If there are columns in the report row type that do not appear in your actual report data, those properties of the report row objects will hold the default values of their types.
+You can also use [pre-defined report row types](/googleads/googleads-dotnet-lib/blob/master/src/AdWords/Util/Reports/v201809/PredefinedReportTypes.cs) available for all Google Ads reports. If there are columns in the report row type that do not appear in your actual report data, those properties of the report row objects will hold the default values of their types.
  
 For example, you can use the provided `KeywordsPerformanceReportRow` class to hold report data from the [Keywords Performance Report](https://developers.google.com/adwords/api/docs/appendix/reports/keywords-performance-report):
  
@@ -177,3 +178,9 @@ For example, you can use the provided `KeywordsPerformanceReportRow` class to ho
 var report = new AwReport<KeywordsPerformanceReportReportRow>(
     new AwXmlTextReader(myStream), "ExampleReport");
 ```
+
+# Code examples
+
+You can find more reporting code examples below:
+*   [AdWords API](/googleads/googleads-dotnet-lib/tree/master/examples/AdWords/CSharp/v201809/Reporting)
+*   [AdManager API](/googleads/googleads-dotnet-lib/tree/master/examples/AdManager/CSharp/v201905/ReportService)

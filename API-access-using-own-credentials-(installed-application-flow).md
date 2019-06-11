@@ -37,8 +37,6 @@ If you manage multiple unrelated AdWords accounts, then you need to build OAuth2
     }
 
     private static void DoAuth2Authorization(AdWordsUser user) {
-      // Since we are using a console application, set the callback url to null.
-      user.Config.OAuth2RedirectUri = null;
       AdsOAuthProviderForApplications oAuth2Provider =
           (user.OAuthProvider as AdsOAuthProviderForApplications);
       // Get the authorization url.

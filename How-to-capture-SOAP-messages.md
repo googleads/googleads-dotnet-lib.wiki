@@ -64,7 +64,7 @@ The Ads API .NET client library logs SOAP requests through `System.Trace`. You c
     <trace autoflush="true" />
   </system.diagnostics>
 ```
-Logging can be enabled or disabled by editing the value attribute of the `AdsClientLibs.SoapXmlLogs` and `AdsClientLibs.RequestInfoLogs` trace switches. See [this MSDN article](http://msdn.microsoft.com/en-us/library/system.diagnostics.sourcelevels.aspx) for a list of all possible switch values, but note that only a subset of these values are used by this library:
+Logging can be enabled or disabled by editing the value attribute of the `AdsClientLibs.DetailedRequestLogs` and `AdsClientLibs.SummaryRequestLogs` trace switches. See [this MSDN article](http://msdn.microsoft.com/en-us/library/system.diagnostics.sourcelevels.aspx) for a list of all possible switch values, but note that only a subset of these values are used by this library:
 
 Value | Impact on logging
 ------|------------

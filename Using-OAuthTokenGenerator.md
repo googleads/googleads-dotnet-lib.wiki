@@ -6,12 +6,12 @@ To get this application, download the [latest](/googleads/googleads-dotnet-lib/r
 
 # Create an OAuth2 client ID
 
-Follow the steps for the product you're using to generate a client ID and secret, then come back to this page.
-- [AdWords](https://developers.google.com/adwords/api/docs/guides/authentication#2_create_a_client_id_and_client_secret)
+Follow the steps to generate a client ID and secret, then come back to this page.
+- [Ad Manager](https://developers.google.com/ad-manager/api/authentication#webapp)
 
 # Generate a refresh token
 
-Start OAuthTokenGenerator.exe. The welcome screen is as follows:
+Start OAuthTokenGenerator.exe. You may need to run as an Administrator. The welcome screen is as follows:
 
 ![Welcome screen](images/oauth2tokengenerator/image03.png)
 
